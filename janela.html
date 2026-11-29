@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EB Agro — Janela de Ofertas</title>
-<meta name="description" content="Detalhes da Janela de Ofertas: lote validado, preço de referência, ofertas registradas e condução assistida.">
+<title>EB Agro — Lote na Janela de Ofertas</title>
+<meta name="description" content="Lote na Janela de Ofertas EB Agro: vídeo, ficha técnica, validação e oferta por kg.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -13,72 +13,116 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/app.css">
+<style>
+  .lp { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "media offer" "stats offer" "ficha offer" "ficha extra"; gap: 1.2rem 1.6rem; align-items: start; padding-bottom: 3.5rem; }
+  .lp-media { grid-area: media; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 10; background: #111; box-shadow: var(--shadow-md); }
+  .lp-media .lt-pattern { position: absolute; inset: 0; }
+  .lp-media .lt-timer { left: 50%; transform: translateX(-50%); top: 1rem; }
+  .lp-play { padding-top: 2.4rem; }
+  .lp-play { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: .7rem; color: var(--forest); z-index: 1; }
+  .lp-play span { width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); }
+  .lp-play svg { width: 30px; height: 30px; margin-left: 4px; }
+  .lp-play small { font-weight: 600; font-size: .85rem; background: rgba(255,255,255,.85); padding: .25rem .7rem; border-radius: 100px; }
+  .lp-stats { grid-area: stats; display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); }
+  .lp-stats div { display: flex; align-items: center; justify-content: center; gap: .55rem; padding: .9rem .5rem; font-size: 1.05rem; color: var(--muted); }
+  .lp-stats div + div { border-left: 1px solid var(--line); }
+  .lp-stats svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .lp-stats b { color: var(--navy); font-size: 1.15rem; }
+  .lp-stats .of, .lp-stats .of b { color: var(--forest); font-weight: 600; }
+  .lp-offer { grid-area: offer; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.2rem, 2.6vw, 2rem); }
+  .lp-offer h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 1rem; }
+  .lp-boxes { display: grid; grid-template-columns: 1fr 1.2fr; gap: .8rem; }
+  .lp-boxes .lt-box { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; }
+  .lp-boxes .lt-box > svg { width: 24px; height: 24px; color: var(--gold); flex-shrink: 0; }
+  .lp-now { text-align: center; padding: 1.6rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+  .lp-now .lt-price { font-size: clamp(2.2rem, 4.6vw, 3.2rem); margin: .4rem 0 .3rem; }
+  .lp-pay { text-align: center; color: var(--forest); font-weight: 600; margin: 1rem 0 .7rem; }
+  .lp-bid { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; }
+  .lp-step { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--green); color: var(--green); background: transparent; transition: .2s; }
+  .lp-step svg { width: 22px; height: 22px; }
+  .lp-step--plus { background: var(--green); color: #fff; }
+  .lp-step:disabled { opacity: .35; cursor: not-allowed; }
+  .lp-go { display: flex; align-items: center; justify-content: center; gap: .9rem; background: var(--green); color: #fff; border-radius: 100px; padding: .9rem 1.2rem; font-weight: 700; font-size: clamp(1.05rem, 2vw, 1.4rem); box-shadow: 0 14px 28px -14px rgba(35,130,70,.9); transition: .2s; min-width: 0; }
+  .lp-go:hover { background: var(--green-deep); }
+  .lp-go i { width: 1px; align-self: stretch; background: rgba(255,255,255,.5); }
+  .lp-go b { font-family: var(--serif); font-weight: 600; white-space: nowrap; }
+  .lp-go b small { font-size: .6em; }
+  .lp-after { text-align: center; color: var(--muted); font-family: var(--serif); margin-top: .6rem; }
+  .lp-warn { margin-top: 1rem; }
+  .lp-cond { text-align: center; font-size: .82rem; color: var(--muted); margin-top: .8rem; }
+  .lp-talk { margin-top: 1.2rem; width: 100%; justify-content: center; border-radius: 100px; }
+  .lp-talk svg { width: 20px; height: 20px; }
+  .lp-ficha { grid-area: ficha; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
+  .lp-ficha > button { width: 100%; display: flex; align-items: center; gap: .8rem; padding: 1.1rem 1.3rem; text-align: left; font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+  .lp-ficha > button svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .lp-ficha > button .lt-code { font-size: 1rem; }
+  .lp-ficha > button .chev { margin-left: auto; transition: transform .25s var(--ease); }
+  .lp.is-open .lp-ficha > button .chev { transform: rotate(180deg); }
+  .lp.is-open .lp-ficha > button .lbl, .lp.is-open .lp-ficha > button .lt-code { display: none; }
+  .lp.is-open .lp-ficha > button::before { content: "Ficha técnica"; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; }
+  .lp.is-open .lp-ficha > button > svg:first-child { display: none; }
+  .lp-ficha dl { display: none; padding: 0 1.3rem 1.1rem; margin: 0; }
+  .lp.is-open .lp-ficha dl { display: block; }
+  .lp-ficha dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  .lp-ficha dt { color: var(--muted); }
+  .lp-ficha dd { margin: 0; font-weight: 700; color: var(--navy); text-align: right; }
+  .lp-extra { grid-area: extra; display: none; flex-direction: column; gap: 1.2rem; }
+  .lp.is-open .lp-extra { display: flex; }
+  .lp-extra .card { padding: 1.4rem 1.5rem; }
+  .lp-extra h2 { font-size: 1.6rem; margin-bottom: .6rem; }
+  .lp-extra p { color: var(--muted); }
+  .lp-closed { text-align: center; padding: 1.4rem 0 .4rem; }
+  .lp-lockbox { text-align: center; padding: 1.6rem 1rem; border: 1px dashed var(--line); border-radius: 16px; margin-top: 1.2rem; }
+  .lp-lockbox svg { width: 26px; height: 26px; color: var(--green); }
+  .lp-lockbox .row { justify-content: center; margin-top: 1rem; }
+  /* Confirmação da oferta (slide 12) */
+  .cf-box { width: min(520px, 100%); max-height: calc(100vh - 2rem); overflow: auto; text-align: left; }
+  .cf-box .eyebrow { margin-bottom: .4rem; }
+  .cf-box h3 { font-size: 1.5rem; }
+  .cf-rows { margin: 1.2rem 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .cf-rows div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; font-size: .95rem; }
+  .cf-rows div + div { border-top: 1px solid var(--line); }
+  .cf-rows dt { color: var(--muted); }
+  .cf-rows dd { margin: 0; font-weight: 700; color: var(--navy); text-align: right; }
+  .cf-rows .hl dd { color: var(--forest); }
+  .cf-check { display: flex; gap: .6rem; align-items: flex-start; font-size: .92rem; color: var(--navy); cursor: pointer; }
+  .cf-check input { width: 20px; height: 20px; margin-top: .1rem; accent-color: var(--green); flex-shrink: 0; }
+  .cf-note { font-size: .85rem; color: var(--muted); margin-top: .8rem; }
+  .cf-act { display: grid; grid-template-columns: 1fr 1.4fr; gap: .6rem; margin-top: 1.2rem; }
+  .cf-act .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+  .cf-ok { text-align: center; }
+  @media (max-width: 900px) {
+    .lp { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "stats" "offer" "ficha" "extra"; }
+  }
+  @media (max-width: 520px) {
+    .lp-boxes { grid-template-columns: 1fr; }
+    .lp-step { width: 44px; height: 44px; }
+    .lp-go { flex-direction: column; gap: .1rem; padding: .55rem .8rem; font-size: .95rem; line-height: 1.15; }
+    .lp-go i { display: none; }
+    .lp-go b { font-size: 1.25rem; }
+    .lp-stats div { font-size: .85rem; gap: .4rem; white-space: nowrap; }
+    .lp-stats b { font-size: 1rem; }
+    .lp-stats svg { width: 19px; height: 19px; }
+    .lp-play span { width: 60px; height: 60px; }
+    .lp-play small { font-size: .75rem; }
+    .cf-box { border-radius: 22px 22px 0 0; max-height: 92vh; }
+  }
+  @media (max-width: 380px) {
+    .lp-stats div { white-space: normal; flex-wrap: wrap; text-align: center; }
+    .cf-act { grid-template-columns: 1fr; }
+    .cf-act .btn--primary { order: -1; }
+  }
+</style>
 </head>
 <body>
 <div data-header></div>
 
 <main>
-  <div class="wrap-wide">
-    <nav class="breadcrumb">
-      <a href="index.html">Home</a><span id="bc1"></span>
-      <a id="bcList" href="janelas.html">Janelas de Ofertas</a><span id="bc2"></span>
-      <span id="bcCur">—</span>
-    </nav>
-
-    <div id="cycleWrap" class="card" style="margin-bottom:1.5rem;padding:1rem 1.5rem"></div>
-
-    <div class="detail">
-      <!-- COLUNA ESQUERDA -->
-      <div>
-        <div class="gallery-main" id="galMain"></div>
-        <div class="gallery-thumbs" id="galThumbs"></div>
-
-        <div class="detail-info">
-          <div class="info-card">
-            <div class="row between" style="margin-bottom:.8rem"><h3 style="margin:0">Validação do lote</h3><span id="vb"></span></div>
-            <p class="muted small">Todo lote em Janela passou por filmagem, pesagem com método e validação de padrão pela equipe EB Agro. O vídeo e o laudo de pesagem ficam disponíveis para compradores habilitados.</p>
-            <div class="row" style="margin-top:1rem"><a class="btn btn--ghost" id="btnVideo" href="#">Assistir vídeo do lote</a><a class="btn btn--ghost" id="btnLaudo" href="#">Laudo de pesagem</a></div>
-          </div>
-          <div class="info-card">
-            <h3>Ficha técnica</h3>
-            <table class="data-table" id="specTable"></table>
-          </div>
-          <div class="info-card" id="histCard">
-            <h3>Ofertas registradas nesta Janela</h3>
-            <ul class="offers" id="offers"></ul>
-            <p class="hint" style="margin-top:.8rem">Identificação dos compradores é reservada. O consultor responsável conduz cada oferta até o aceite do vendedor.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- PAINEL DIREITO -->
-      <aside class="detail-panel" id="panel"></aside>
-    </div>
-
-    <section class="section">
-      <div class="sec-head">
-        <div class="txt"><span class="eyebrow">Continue explorando</span><h2 class="title" style="font-size:2rem;margin-top:.7rem">Outras Janelas</h2></div>
-        <a class="link-arrow" href="janelas.html">Ver todas <span id="relArrow"></span></a>
-      </div>
-      <div id="related" style="display:flex;flex-direction:column;gap:1rem"></div>
-    </section>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Você está em" id="crumbs"></nav>
+    <div id="root"></div>
   </div>
 </main>
-
-<!-- MODAL confirmação -->
-<div class="modal" id="modal">
-  <div class="box">
-    <span class="eyebrow">Confirmar oferta</span>
-    <h3 style="margin-top:.8rem">Sua oferta será enviada para condução assistida.</h3>
-    <p class="muted small" style="margin:.6rem 0 1.2rem">Não há fechamento automático. O consultor responsável pela Janela recebe sua oferta, registra no CRM e conduz a negociação com o vendedor. Você será avisado por WhatsApp.</p>
-    <div class="offer" style="padding:1rem;margin-bottom:1.2rem" id="modalResumo"></div>
-    <label class="checkbox" style="margin-bottom:1.2rem"><input type="checkbox" id="okTermos"> Li o Regulamento Geral, entendo a taxa de serviço de 2,5% (comprador) e que o pagamento é à vista.</label>
-    <div class="row">
-      <button class="btn btn--primary btn--lg" id="btnConfirm">Confirmar e enviar oferta</button>
-      <button class="btn btn--ghost" id="btnCancel">Voltar</button>
-    </div>
-  </div>
-</div>
 
 <div data-footer></div>
 
@@ -86,186 +130,127 @@
 <script src="assets/data.js"></script>
 <script>
 EBReady(function () {
-  var I = window.EBIcons;
-  document.getElementById('bc1').innerHTML = I.chev;
-  document.getElementById('bc2').innerHTML = I.chev;
-  document.getElementById('relArrow').innerHTML = I.arrow;
-  document.getElementById('btnVideo').insertAdjacentHTML('afterbegin', I.video);
-  document.getElementById('btnLaudo').insertAdjacentHTML('afterbegin', I.doc);
-
+  var I = window.EBIcons, R = EBRules, fmt = EBfmt;
   var qs = new URLSearchParams(location.search);
-  var opId = qs.get('op'), jId = qs.get('janela');
-  var level = EBSession.level;
-  var panel = document.getElementById('panel');
+  // Links antigos do Catálogo (?op=) vão para o detalhe do anúncio no Radar
+  if (qs.get('op')) { location.replace('anuncio.html?id=' + encodeURIComponent(qs.get('op'))); return; }
 
-  /* ---------- Galeria ---------- */
-  document.getElementById('galMain').innerHTML = EBPasture(1);
-  var thumbs = document.getElementById('galThumbs');
-  thumbs.innerHTML = [0,2,1,3].map(function (s, i) { return '<div class="thumb ' + (i === 0 ? 'active' : '') + '" data-s="' + s + '">' + EBPasture(s) + '</div>'; }).join('');
-  thumbs.addEventListener('click', function (e) {
-    var t = e.target.closest('.thumb'); if (!t) return;
-    thumbs.querySelectorAll('.thumb').forEach(function (x) { x.classList.remove('active'); }); t.classList.add('active');
-    document.getElementById('galMain').innerHTML = EBPasture(parseInt(t.dataset.s, 10));
-  });
+  var l = EBLotePorCodigo(qs.get('lote') || qs.get('janela') || '');
+  var root = document.getElementById('root');
+  document.getElementById('crumbs').innerHTML = '<a href="index.html">Início</a>' + I.chev + '<a href="janelas.html">Janela de Ofertas</a>' + I.chev + '<b>' + (l ? l.code : 'Lote') + '</b>';
+  if (!l) { root.innerHTML = '<div class="lt-empty" style="margin-bottom:3rem">Lote não encontrado. <a class="link-arrow" href="janelas.html">Ver lotes recebendo ofertas</a></div>'; return; }
+  document.title = 'EB Agro — ' + l.title + ' · ' + l.code;
 
-  function ficha(o, extra) {
-    var rows = [['Código', o.id], ['Quantidade', o.qty + ' ' + (o.sexo === 'Fêmea' ? 'Fêmeas' : 'Machos')], ['Raça', o.raca], ['Categoria', o.cat], ['Peso médio', o.peso + ' kg'], ['Localização', o.loc], ['Região do piloto', o.regiao]].concat(extra || []);
-    document.getElementById('specTable').innerHTML = rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
-  }
+  var podeVer = EBCan('verDetalhes'), podeOfertar = EBCan('ofertar');
+  var minLance = Math.round((l.oferta + R.passo) * 100) / 100;
+  var lance = minLance;
+  var wa = 'https://wa.me/5565999968158?text=' + encodeURIComponent('Olá! Tenho interesse no lote ' + l.code + ' (' + l.title + ') da Janela de Ofertas.');
 
-  function gateCover(msg, cta, href) {
-    return '<div class="gate-cover"><span class="lock">' + I.lock + '</span><b>' + msg + '</b><p>' + cta + '</p><a class="btn btn--primary" href="' + href + '">' + (level === 'visitante' ? 'Criar cadastro inicial' : level === 'inicial' ? 'Completar cadastro' : 'Ver status do cadastro') + '</a></div>';
-  }
-
-  /* ==========================================================
-     MODO OPORTUNIDADE (pré-cadastro, sem oferta)
-     ========================================================== */
-  if (opId) {
-    var o = EBOportunidades.filter(function (x) { return x.id === opId; })[0] || EBOportunidades[0];
-    document.title = 'EB Agro — Oportunidade ' + o.id;
-    document.getElementById('bcList').textContent = 'Catálogo de Oportunidades'; document.getElementById('bcList').href = 'oportunidades.html';
-    document.getElementById('bcCur').textContent = o.id;
-    document.getElementById('cycleWrap').innerHTML = '<div class="row between"><div><span class="eyebrow">Etapa atual</span><h3 style="margin-top:.4rem">Catálogo de Oportunidades — medindo interesse</h3></div>' + EBStatus(o.status) + '</div>';
-    document.getElementById('vb').innerHTML = EBVBadges([0,0,0]);
-    document.querySelector('#galMain').parentElement.querySelector('.info-card p').textContent = 'Esta é uma oportunidade em pré-cadastro. A filmagem, pesagem e validação acontecem apenas se o lote avançar para Janela — nunca antes.';
-    document.getElementById('btnVideo').classList.add('is-locked'); document.getElementById('btnLaudo').classList.add('is-locked');
-    ficha(o, [['Publicado em', o.publicado], ['Prazo no catálogo', '10 dias'], ['Interessados', o.interessados]]);
-    document.getElementById('histCard').style.display = 'none';
-
-    var pct = Math.round(o.restam / 10 * 100);
-    panel.innerHTML =
-      '<span class="lot-code">' + o.id + ' · Oportunidade</span><h1>' + o.title + '</h1>' +
-      '<span class="lot-loc" style="font-size:.95rem">' + I.pin + ' ' + o.loc + '</span>' +
-      '<div style="margin:1.2rem 0">' + EBStatus(o.status) + '</div>' +
-      (o.status === 'ativa' ? '<div class="deadline ' + (o.restam <= 2 ? 'urgent' : '') + '"><div class="track"><div class="fill" style="width:' + pct + '%"></div></div><div class="meta"><span>Prazo máximo: 10 dias</span><span><b>' + o.restam + ' dia(s)</b> restante(s)</span></div></div>' : '') +
-      '<div class="detail-specs">' +
-        '<div class="spec"><span class="ic">' + I.users + '</span><span><span class="k">Interessados</span><span class="v">' + o.interessados + '</span></span></div>' +
-        '<div class="spec"><span class="ic">' + I.price + '</span><span><span class="k">Preço</span><span class="v">Sem oferta</span></span></div>' +
-      '</div>' +
-      '<div class="notice notice--gold small"><span>' + I.info + '</span><div><b>Sem oferta nesta etapa.</b> Registrar interesse coloca você na lista de compradores mapeados da Pré-venda. Se houver demanda, o lote é validado e ganha data de Janela — e você é ativado antes da abertura.</div></div>' +
-      '<div class="detail-actions">' +
-        (o.status === 'ativa'
-          ? (level === 'visitante'
-              ? '<a class="btn btn--primary btn--lg btn--block" href="cadastrar.html?next=janela.html?op=' + o.id + '">Criar cadastro inicial para registrar interesse</a>'
-              : '<button class="btn btn--primary btn--lg btn--block btn--interest" id="btnInt">' + I.heart + ' Tenho interesse neste lote</button>')
-          : o.status === 'migrada' ? '<a class="btn btn--primary btn--lg btn--block" href="janela.html?janela=' + o.janela + '">Ir para a Janela ' + o.janela + '</a>'
-          : '<button class="btn btn--ghost btn--block" disabled>Indisponível</button>') +
-        '<a class="btn btn--navy btn--block" href="https://wa.me/5565999968158">' + I.whatsapp + ' Falar com um consultor</a>' +
-      '</div>' +
-      '<div class="assurance">' + I.shield + ' Interesse registrado no CRM · sem compromisso</div>';
-    var bi = document.getElementById('btnInt');
-    if (bi) bi.addEventListener('click', function () { this.classList.toggle('is-on'); this.innerHTML = this.classList.contains('is-on') ? I.check + ' Interesse registrado — você será ativado' : I.heart + ' Tenho interesse neste lote'; });
-
-    document.getElementById('related').innerHTML = EBJanelas.filter(function (j) { return j.status === 'aberta' || j.status === 'pre-abertura'; }).slice(0, 2).map(EBJanelaCard).join('');
-    EBDemoBar();
-    return;
-  }
-
-  /* ==========================================================
-     MODO JANELA DE OFERTAS
-     ========================================================== */
-  var j = EBJanelas.filter(function (x) { return x.id === jId; })[0] || EBJanelas[0];
-  document.title = 'EB Agro — ' + j.id + ' · ' + j.title;
-  document.getElementById('bcCur').textContent = j.id;
-  document.getElementById('cycleWrap').innerHTML = '<div class="row between" style="margin-bottom:.4rem"><span class="eyebrow">Ciclo da Janela</span>' + EBStatus(j.status) + '</div>' + EBCycleHTML(j.status);
-  document.getElementById('vb').innerHTML = EBVBadges(j.ck);
-  ficha(j, [['Data da Janela', j.data + ' · 08h às 18h'], ['Consultor responsável', j.resp], ['Preço de referência', 'R$ ' + j.precoRef + ' /kg'], ['Taxa de serviço', '5% (2,5% + 2,5%)'], ['Pagamento', 'À vista']]);
-
-  // Histórico (anonimizado)
-  var hist = [];
-  if (j.ofertas) {
-    var base = EBnum(j.precoRef), ids = ['#A12', '#B07', '#C31', '#D19', '#E44', '#F02'];
-    for (var k = 0; k < j.ofertas; k++) {
-      var v = (base + 0.05 * (k + 1) + (k % 2 ? 0.03 : 0)).toFixed(2).replace('.', ',');
-      hist.push({ who: 'Comprador ' + ids[k], v: v, h: (9 + k) + ':' + (k % 2 ? '15' : '42'), st: k === j.ofertas - 1 ? (j.fechado ? 'aceita' : 'em-conducao') : 'enviada' });
+  function offerHTML() {
+    var boxes = '<div class="lp-boxes">' +
+      '<div class="lt-box">' + I.kg + '<div><span>' + (l.pesoEmbarque ? 'Peso médio estimado' : 'Peso médio') + '</span><b>' + l.peso + ' kg</b></div></div>' +
+      '<div class="lt-box">' + I.pin + '<div><span>Localização</span><b>' + (podeVer ? l.loc.replace('/', ' / ') : '<i class="lt-lock">' + I.lock + 'Entre para ver</i>') + '</b></div></div></div>';
+    if (!podeVer) {
+      var g = EBGateInfo('verDetalhes');
+      return '<h1>' + l.title + '</h1>' + boxes +
+        '<div class="lp-lockbox">' + I.lock + '<h3 style="margin:.6rem 0 .3rem;font-size:1.3rem">Entre para ver valores e detalhes</h3><p class="muted small">Com o cadastro inicial (1 minuto, grátis) você vê a oferta atual, a localização e a ficha técnica.</p>' +
+        '<div class="row"><a class="btn btn--primary" href="' + g.href + '">' + g.cta + '</a><a class="btn btn--ghost" href="' + g.href2 + '">' + g.cta2 + '</a></div></div>';
     }
+    return '<h1>' + l.title + '</h1>' + boxes +
+      '<div class="lp-now"><span class="lt-k">Oferta atual</span><div class="lt-price">R$ ' + fmt(l.oferta) + ' <small>/kg</small></div>' +
+      '<div class="lt-cab">R$ ' + fmt(l.oferta * l.pesoN) + '<small>/cabeça</small></div>' +
+      (l.minha ? '<div class="small" style="color:var(--forest);font-weight:600;margin-top:.5rem">' + I.check.replace('<svg', '<svg style="display:inline-block;width:16px;height:16px;vertical-align:-3px"') + ' Sua oferta: R$ ' + fmt(l.minha) + '/kg</div>' : '') + '</div>' +
+      (l.aberta
+        ? '<p class="lp-pay">Pagamento à vista</p>' +
+          '<div class="lp-bid" id="ofertar">' +
+            '<button class="lp-step" type="button" id="menos" aria-label="Diminuir oferta em R$ ' + fmt(R.passo) + '">' + I.minus + '</button>' +
+            '<button class="lp-go" type="button" id="fazer">Fazer Oferta<i></i><b>R$ <span id="lanceV">' + fmt(lance) + '</span> <small>/kg</small></b></button>' +
+            '<button class="lp-step lp-step--plus" type="button" id="mais" aria-label="Aumentar oferta em R$ ' + fmt(R.passo) + '">' + I.plus + '</button>' +
+          '</div>' +
+          '<p class="lp-after">R$ <span id="lanceCab">' + fmt(lance * l.pesoN) + '</span><small style="font-family:var(--sans)">/cabeça</small></p>' +
+          (l.pesoEmbarque ? '<div class="notice notice--gold small lp-warn">' + I.scale + '<div><b>Peso estimado.</b> Este lote tem pesagem no embarque: o valor por cabeça e o total são estimados até a pesagem.</div></div>' : '') +
+          '<p class="lp-cond">Ofertas das ' + R.horaAbre + 'h às ' + R.horaFecha + 'h, condicionadas ao aceite do vendedor. Resposta em até ' + R.respostaH + ' horas.</p>'
+        : '<div class="lp-closed"><b class="navy">Esta Janela não está recebendo ofertas.</b><p class="small muted">Veja outros lotes abertos na Janela de Ofertas.</p></div>') +
+      '<a class="btn btn--ghost lp-talk" href="' + wa + '" target="_blank" rel="noopener">' + I.phone + ' Falar com Consultor EB Agro</a>';
   }
-  document.getElementById('offers').innerHTML = hist.length ? hist.reverse().map(function (h) { return '<li><span class="who">' + h.who + ' · ' + h.h + '</span><span class="row"><span class="val">R$ ' + h.v + ' /kg</span>' + EBStatus(h.st) + '</span></li>'; }).join('') : '<li class="muted">Nenhuma oferta registrada ainda.</li>';
 
-  // Painel
-  var isOpen = j.status === 'aberta';
-  var head =
-    '<span class="lot-code">' + j.id + ' · Lote ' + j.lote + '</span><h1>' + j.title + '</h1>' +
-    '<span class="lot-loc" style="font-size:.95rem">' + I.pin + ' ' + j.loc + ' · ' + j.regiao + '</span>' +
-    '<div class="price-block" style="flex-direction:column;align-items:flex-start;gap:.2rem">' +
-      '<span class="small muted">' + (j.melhor ? 'Melhor oferta registrada' : 'Preço de referência (Radar)') + '</span>' +
-      '<span><span class="big" style="color:' + (j.melhor ? 'var(--green)' : 'var(--navy)') + '">R$ ' + (j.melhor || j.precoRef) + '</span> <span class="u">/kg</span></span>' +
-      (j.melhor ? '<span class="small muted">Referência: R$ ' + j.precoRef + ' /kg · ' + j.ofertas + ' ofertas · ' + j.ativados + ' compradores ativados</span>' : '<span class="small muted">' + j.mapeados + ' compradores compatíveis mapeados</span>') +
-    '</div>' +
-    '<div class="detail-specs">' +
-      '<div class="spec"><span class="ic">' + I.animals + '</span><span><span class="k">Quantidade</span><span class="v">' + j.qty + ' cab.</span></span></div>' +
-      '<div class="spec"><span class="ic">' + I.kg + '</span><span><span class="k">Peso médio</span><span class="v">' + j.peso + ' kg</span></span></div>' +
-      '<div class="spec"><span class="ic">' + I.clock + '</span><span><span class="k">Janela</span><span class="v">' + j.data + '</span></span></div>' +
-      '<div class="spec"><span class="ic">' + I.user + '</span><span><span class="k">Consultor</span><span class="v">' + j.resp + '</span></span></div>' +
-    '</div>';
-
-  var body = '';
-  if (j.status === 'pos-janela' || j.status === 'fechada') {
-    body = j.fechado
-      ? '<div class="notice notice--green"><span>' + I.check + '</span><div><b>Negócio fechado em R$ ' + j.valorFechado + ' /kg.</b> Aceite assistido registrado; dados enviados ao setor de Acertos EB e ao SLI.</div></div>'
-      : '<div class="notice notice--warn"><span>' + I.alert + '</span><div><b>Janela encerrada sem fechamento.</b> Motivo registrado no CRM: ' + j.motivoPerda + '.</div></div>';
-    body += '<div class="detail-actions"><a class="btn btn--ghost btn--block" href="janelas.html">Ver outras Janelas</a></div>';
-  } else if (!isOpen) {
-    body = '<div class="notice notice--gold"><span>' + I.clock + '</span><div><b>' + (j.status === 'fechamento' ? 'Ofertas encerradas às 18h.' : 'Abre em ' + j.data + ' às 08h.') + '</b> ' + (j.status === 'fechamento' ? 'O consultor está conduzindo o aceite com o vendedor.' : 'Registre seu interesse para ser ativado pela Pré-venda antes da abertura.') + '</div></div>' +
-      '<div class="detail-actions">' + (j.status === 'fechamento' ? '' : (level === 'visitante' ? '<a class="btn btn--primary btn--lg btn--block" href="cadastrar.html?next=janela.html?janela=' + j.id + '">Criar cadastro para ser ativado</a>' : '<button class="btn btn--primary btn--lg btn--block btn--interest" id="btnAtv">' + I.heart + ' Quero ser ativado nesta Janela</button>')) +
-      '<a class="btn btn--navy btn--block" href="https://wa.me/5565999968158">' + I.whatsapp + ' Falar com ' + j.resp + '</a></div>';
-  } else {
-    var peso = EBnum(j.peso), qty = j.qty, sug = (EBnum(j.melhor || j.precoRef) + 0.10).toFixed(2).replace('.', ',');
-    body =
-      '<div class="offer gate" id="offerBox">' +
-        (level !== 'validado' ? gateCover(
-            level === 'visitante' ? 'Cadastre-se para ofertar' : level === 'inicial' ? 'Complete seu cadastro para ofertar' : 'Cadastro em validação',
-            level === 'visitante' ? 'O cadastro inicial libera a navegação; o completo, após validação EB Agro, habilita ofertas.' : level === 'inicial' ? 'Documentos e dados da propriedade. A validação EB Agro leva até 1 dia útil.' : 'Nosso time está validando seus dados. Você será avisado por WhatsApp.',
-            level === 'visitante' ? 'cadastrar.html?next=janela.html?janela=' + j.id : level === 'inicial' ? 'cadastrar.html?step=2' : 'conta.html') : '') +
-        '<div class="ref"><span class="small muted">Sua oferta (R$ por kg)</span><span class="small muted">Ref.: R$ ' + j.precoRef + '</span></div>' +
-        '<div class="money-wrap"><input class="input input--money" id="ofr" value="' + sug + '" inputmode="decimal"><span class="suffix">R$/kg</span></div>' +
-        '<div class="calc" id="calc"></div>' +
-        '<button class="btn btn--primary btn--lg btn--block" id="btnOferta">' + I.handshake + ' Enviar oferta para condução assistida</button>' +
-        '<p class="hint" style="text-align:center;margin-top:.6rem">Sem fechamento automático · o consultor conduz até o aceite</p>' +
-      '</div>' +
-      '<div class="detail-actions" style="margin-top:.8rem"><a class="btn btn--navy btn--block" href="https://wa.me/5565999968158">' + I.whatsapp + ' Falar com ' + j.resp + ' agora</a></div>';
+  function render() {
+    root.innerHTML = '<div class="lp" id="lp">' +
+      '<div class="lp-media"><div class="lt-pattern"></div>' + (l.aberta ? EBTimer(l) : '') +
+        '<div class="lp-play"><span>' + I.play + '</span><small>Vídeo do lote · filmado pela EB Agro</small></div></div>' +
+      '<div class="lp-stats"><div>' + I.eye + '<b>' + l.views + '</b> visualizações</div><div class="of">' + I.user + '<b>' + String(l.ofertasN).padStart(2, '0') + '</b> ofertas recebidas</div></div>' +
+      '<section class="lp-offer" aria-label="Oferta">' + offerHTML() + '</section>' +
+      (podeVer
+        ? '<section class="lp-ficha"><button type="button" id="fichaBtn" aria-expanded="false" aria-controls="fichaDl">' + I.doc + '<span class="lbl">Ficha técnica:</span><span class="lt-code">Lote ' + l.code + '</span><span class="chev">' + I.chevDown + '</span></button>' +
+          '<dl id="fichaDl">' +
+            row('Código', l.code) + row('Quantidade', l.qty + ' cab.') + row('Raça', l.raca.toUpperCase()) + row('Categoria', l.sexo.toUpperCase()) +
+            row(l.pesoEmbarque ? 'Peso médio estimado' : 'Peso médio', l.peso + ' kg') + row('Localização', l.loc.replace('/', ' / ').toUpperCase()) +
+            row('Abertura da Janela', EBdt(l.abre)) + row('Fechamento previsto', EBdth(l.fecha)) +
+          '</dl></section>' +
+          '<div class="lp-extra">' +
+            '<section class="card"><h2>Anotações do lote</h2><p>' + (l.anot || 'Sem anotações para este lote.') + '</p></section>' +
+            '<section class="card"><h2>Validação do lote</h2>' + EBValBadges(l) + '<p style="margin-top:.8rem">Todo lote em Janela de Ofertas passa por validação da Equipe EB Agro. A negociação é assistida pelo consultor responsável.</p></section>' +
+          '</div>'
+        : '') +
+      '</div>';
+    bind();
   }
-  panel.innerHTML = head + body + '<div class="assurance">' + I.shield + ' Oferta, aceite e exceções 100% registrados no CRM</div>';
+  function row(k, v) { return '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
 
-  var ba = document.getElementById('btnAtv');
-  if (ba) ba.addEventListener('click', function () { this.classList.toggle('is-on'); this.innerHTML = this.classList.contains('is-on') ? I.check + ' Você será ativado antes da abertura' : I.heart + ' Quero ser ativado nesta Janela'; });
-
-  // Cálculo da oferta
-  var inp = document.getElementById('ofr');
-  function calc() {
-    if (!inp) return;
-    var p = EBnum(inp.value || '0'); if (isNaN(p)) p = 0;
-    var valor = p * EBnum(j.peso) * j.qty, taxa = valor * 0.025;
-    document.getElementById('calc').innerHTML =
-      '<div><span>' + j.qty + ' cab. × ' + j.peso + ' kg × R$ ' + p.toFixed(2).replace('.', ',') + '</span><span>' + EBbrl(valor) + '</span></div>' +
-      '<div><span>Taxa de serviço comprador (2,5%)</span><span>' + EBbrl(taxa) + '</span></div>' +
-      '<div class="tot"><span>Total estimado (à vista)</span><span>' + EBbrl(valor + taxa) + '</span></div>';
-    return { p: p, valor: valor, taxa: taxa };
+  function bind() {
+    var fb = document.getElementById('fichaBtn');
+    if (fb) fb.addEventListener('click', function () { var o = document.getElementById('lp').classList.toggle('is-open'); fb.setAttribute('aria-expanded', o); });
+    var mais = document.getElementById('mais'); if (!mais) return;
+    var menos = document.getElementById('menos');
+    function upd() {
+      document.getElementById('lanceV').textContent = fmt(lance);
+      document.getElementById('lanceCab').textContent = fmt(lance * l.pesoN);
+      menos.disabled = lance <= minLance + 0.001;
+    }
+    mais.onclick = function () { lance = Math.round((lance + R.passo) * 100) / 100; upd(); };
+    menos.onclick = function () { if (lance > minLance + 0.001) { lance = Math.round((lance - R.passo) * 100) / 100; upd(); } };
+    document.getElementById('fazer').onclick = function () { if (EBAllow('ofertar', 'janela.html?lote=' + l.code)) confirmar(); };
+    upd();
   }
-  if (inp) { inp.addEventListener('input', calc); calc(); }
 
-  // Modal
-  var modal = document.getElementById('modal');
-  var bo = document.getElementById('btnOferta');
-  if (bo) bo.addEventListener('click', function () {
-    var c = calc(); if (!c || c.p <= 0) return;
-    document.getElementById('modalResumo').innerHTML = '<div class="ref" style="margin:0"><span><b class="navy">' + j.id + '</b> · ' + j.title + '</span><span class="v">R$ ' + c.p.toFixed(2).replace('.', ',') + ' /kg</span></div><div class="small muted" style="margin-top:.4rem">Total estimado com taxa: <b class="navy">' + EBbrl(c.valor + c.taxa) + '</b></div>';
-    modal.classList.add('open');
-  });
-  document.getElementById('btnCancel').addEventListener('click', function () { modal.classList.remove('open'); });
-  document.getElementById('btnConfirm').addEventListener('click', function () {
-    if (!document.getElementById('okTermos').checked) { document.getElementById('okTermos').parentElement.style.color = '#9B2C2C'; return; }
-    modal.classList.remove('open');
-    var c = calc();
-    document.getElementById('offerBox').innerHTML =
-      '<div style="text-align:center;padding:.6rem 0"><div style="width:64px;height:64px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 1rem">' + I.check + '</div>' +
-      '<h3 style="font-size:1.35rem">Oferta registrada</h3><p class="muted small" style="margin:.4rem 0 1rem">R$ ' + c.p.toFixed(2).replace('.', ',') + ' /kg · em condução por ' + j.resp + '. Você receberá o retorno por WhatsApp ainda hoje.</p>' +
-      EBStatus('em-conducao') + '<div style="margin-top:1.2rem"><a class="btn btn--ghost btn--block" href="conta.html">Acompanhar na Área do Cliente</a></div></div>';
-    document.getElementById('offers').insertAdjacentHTML('afterbegin', '<li><span class="who">Você · agora</span><span class="row"><span class="val">R$ ' + c.p.toFixed(2).replace('.', ',') + ' /kg</span>' + EBStatus('em-conducao') + '</span></li>');
-  });
+  /* ---------- Confirmação da oferta (slide 12) ---------- */
+  function confirmar() {
+    var cab = lance * l.pesoN, total = cab * l.qty, com = total * R.comissaoComprador;
+    var m = document.getElementById('cfModal');
+    if (!m) { m = document.createElement('div'); m.id = 'cfModal'; m.className = 'eb-sheet'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'cfT'); document.body.appendChild(m); }
+    m.innerHTML = '<div class="eb-sheet__box cf-box"><button class="eb-sheet__x" type="button" aria-label="Fechar">' + I.close + '</button>' +
+      '<span class="eyebrow">Confirmar oferta</span><h3 id="cfT">Enviar oferta para o lote ' + l.code + '</h3>' +
+      '<dl class="cf-rows">' +
+        cr('Lote', l.code) + cr('Quantidade', l.qty + ' cabeças') + cr('Preço por kg', 'R$ ' + fmt(lance)) +
+        cr('Preço por cabeça' + (l.pesoEmbarque ? ' (estimado)' : ''), 'R$ ' + fmt(cab)) +
+        cr('Preço total do lote' + (l.pesoEmbarque ? ' (estimado)' : ''), 'R$ ' + fmt(total), 'hl') +
+        cr('Comissão do comprador', 'R$ ' + fmt(com)) + cr('Prazo de pagamento', R.pagamento) +
+      '</dl>' +
+      (l.pesoEmbarque ? '<div class="notice notice--gold small" style="margin-bottom:1rem">' + I.scale + '<div><b>Peso estimado.</b> O peso é aferido no embarque. Preço por cabeça e total podem variar conforme a pesagem.</div></div>' : '') +
+      '<label class="cf-check"><input type="checkbox" id="cfOk"> <span>Li e aceito as <a href="como-funciona.html" target="_blank" style="color:var(--green);font-weight:600">regras e políticas</a>.</span></label>' +
+      '<p class="cf-note">' + I.info.replace('<svg', '<svg style="display:inline-block;width:15px;height:15px;vertical-align:-3px"') + ' Oferta condicionada ao aceite do vendedor.</p>' +
+      '<div class="cf-act"><button class="btn btn--ghost" type="button" id="cfBack">Voltar</button><button class="btn btn--primary" type="button" id="cfGo" disabled>Confirmar oferta</button></div></div>';
+    var close = function () { m.classList.remove('open'); };
+    m.querySelector('.eb-sheet__x').onclick = close; document.getElementById('cfBack').onclick = close;
+    m.onclick = function (e) { if (e.target === m) close(); };
+    var ok = document.getElementById('cfOk'), go = document.getElementById('cfGo');
+    ok.onchange = function () { go.disabled = !ok.checked; };
+    go.onclick = function () {
+      var lst = EBStore.get('eb_ofertas');
+      lst.push({ code: l.code, title: l.title, preco: lance, cab: cab, total: total, data: new Date().toISOString(), status: 'enviada' });
+      EBStore.set('eb_ofertas', lst);
+      m.querySelector('.cf-box').innerHTML = '<div class="cf-ok"><span class="eb-sheet__ic">' + I.check + '</span><h3>Oferta enviada!</h3>' +
+        '<p class="muted" style="margin:.5rem 0 1.2rem">Sua oferta de <b class="navy">R$ ' + fmt(lance) + '/kg</b> para o lote ' + l.code + ' foi registrada. O vendedor responde em até ' + R.respostaH + ' horas.</p>' +
+        '<div class="eb-sheet__act"><a class="btn btn--primary btn--block" href="conta.html#propostas">Ver minhas propostas</a><button class="btn btn--ghost btn--block" type="button" id="cfDone">Continuar no lote</button></div></div>';
+      document.getElementById('cfDone').onclick = function () { close(); l = EBLotePorCodigo(l.code); minLance = Math.round((l.oferta + R.passo) * 100) / 100; lance = minLance; render(); };
+    };
+    requestAnimationFrame(function () { m.classList.add('open'); });
+    ok.focus({ preventScroll: true });
+  }
+  function cr(k, v, c) { return '<div class="' + (c || '') + '"><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
 
-  // Relacionadas
-  document.getElementById('related').innerHTML = EBJanelas.filter(function (x) { return x.id !== j.id && x.status !== 'fechada'; }).slice(0, 2).map(EBJanelaCard).join('');
+  render();
+  if (location.hash === '#ofertar' && document.getElementById('fazer')) document.getElementById('ofertar').scrollIntoView({ block: 'center' });
   EBDemoBar();
 });
 </script>

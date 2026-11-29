@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
 <div data-header></div>
@@ -23,7 +24,7 @@
       <div class="auth-logo"><img src="assets/eb-agro-logo.png" alt="EB Agro"></div>
       <div class="auth-copy">
         <p class="quote">"A tecnologia organiza. A confiança sustenta."</p>
-        <p>Bem-vindo de volta. Acesse sua conta para acompanhar Janelas, ofertas e negociações — com a segurança que você já conhece.</p>
+        <p>Bem-vindo de volta. Acesse sua conta para acompanhar lotes, propostas e negociações — com a segurança que você já conhece.</p>
       </div>
       <div class="auth-badges">
         <span class="auth-badge" id="ab1">100% online</span>
@@ -37,13 +38,14 @@
       <div class="auth-form">
         <span class="eyebrow">Acesse sua conta</span>
         <h1 style="font-size:clamp(1.9rem,3.5vw,2.6rem);margin:1rem 0 .5rem">Entrar</h1>
-        <p style="color:var(--muted);margin-bottom:2rem">Ainda não tem conta? <a href="cadastrar.html" style="color:var(--green);font-weight:600">Cadastre-se</a></p>
+        <p style="color:var(--muted);margin-bottom:1.4rem">Ainda não tem conta? <a href="cadastrar.html" class="keep-next" style="color:var(--green);font-weight:600">Cadastre-se</a></p>
+        <div class="notice notice--info small" id="nextNotice" style="display:none;margin-bottom:1.4rem"><div><b>Entre para continuar.</b> Depois do login você volta direto para onde estava.</div></div>
 
         <form id="loginForm" style="display:flex;flex-direction:column;gap:1.2rem">
-          <div class="field"><label>E-mail ou CPF <span class="req">*</span></label><input class="input" type="text" required placeholder="voce@email.com"></div>
+          <div class="field"><label for="lgEmail">E-mail <span class="req">*</span></label><input class="input" id="lgEmail" type="email" autocomplete="email" required placeholder="voce@email.com"></div>
           <div class="field">
-            <label>Senha <span class="req">*</span></label>
-            <input class="input" type="password" required placeholder="••••••••">
+            <label for="lgPass">Senha <span class="req">*</span></label>
+            <input class="input" id="lgPass" type="password" autocomplete="current-password" required placeholder="••••••••">
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
             <label class="checkbox"><input type="checkbox"> Lembrar de mim</label>
@@ -53,7 +55,7 @@
         </form>
 
         <div class="divider">ou</div>
-        <a class="btn btn--ghost btn--block" href="cadastrar.html">Criar uma conta e começar a comprar</a>
+        <a class="btn btn--ghost btn--block keep-next" href="cadastrar.html">Criar uma conta e começar a comprar</a>
       </div>
     </div>
   </div>
@@ -68,12 +70,19 @@ EBReady(function () {
   document.getElementById('ab1').insertAdjacentHTML('afterbegin', I.speed);
   document.getElementById('ab2').insertAdjacentHTML('afterbegin', I.shield);
   document.getElementById('ab3').insertAdjacentHTML('afterbegin', I.handshake);
+  // Volta ao destino depois do login (slide 5). Só aceita páginas deste site.
+  var next = new URLSearchParams(location.search).get('next') || '';
+  var safeNext = /^[a-z0-9-]+\.html(\?[^#]*)?(#[\w-]*)?$/i.test(next) ? next : '';
+  if (safeNext) {
+    document.getElementById('nextNotice').style.display = 'flex';
+    document.querySelectorAll('.keep-next').forEach(function (a) { a.href = 'cadastrar.html?next=' + encodeURIComponent(safeNext); });
+  }
   document.getElementById('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var b = this.querySelector('button');
     b.textContent = 'Entrando...';
     try { if (!localStorage.getItem('eb_level') || localStorage.getItem('eb_level') === 'visitante') localStorage.setItem('eb_level', 'validado'); } catch (err) {}
-    setTimeout(function () { location.href = 'conta.html'; }, 700);
+    setTimeout(function () { location.href = safeNext || 'conta.html'; }, 700);
   });
 });
 </script>

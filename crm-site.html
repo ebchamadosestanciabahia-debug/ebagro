@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM EB Agro — Tela de início</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .site-cfg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.2rem; }
+  .site-cfg .card h3 { margin-bottom: .3rem; }
+  .img-prev { position: relative; border-radius: 14px; overflow: hidden; background: var(--cream-deep); border: 1px solid var(--line); margin: 1rem 0; }
+  .img-prev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-prev--janela { aspect-ratio: 16 / 9; }
+  .img-prev--radar { aspect-ratio: 3 / 1; }
+  .img-prev .tag { position: absolute; left: .7rem; top: .7rem; background: rgba(0,40,70,.82); color: #fff; font-size: .72rem; font-weight: 700; padding: .25rem .6rem; border-radius: 100px; }
+  .img-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .img-actions input[type=file] { display: none; }
+  .img-msg { font-size: .82rem; margin-top: .6rem; min-height: 1.2em; }
+  .img-msg.ok { color: var(--green-deep); }
+  .img-msg.err { color: #9B2C2C; }
+</style>
+</head>
+<body>
+<div class="crm">
+  <main class="crm-main">
+    <div class="row between" style="margin-bottom:1.2rem;flex-wrap:wrap;gap:.8rem">
+      <p class="muted" style="max-width:62ch">Fotos e texto dos banners da tela de início do site e do app. As mudanças aparecem na hora: abra a tela de início para conferir.</p>
+      <a class="btn btn--ghost" href="index.html" target="_blank" rel="noopener">Ver tela de início <span id="icOpen"></span></a>
+    </div>
+
+    <div class="site-cfg">
+      <div class="card" data-key="imgJanela">
+        <h3>Banner da Janela de Ofertas</h3>
+        <p class="small muted">Aparece à direita do banner verde, com esmaecimento à esquerda. Use foto horizontal, de preferência com 1600 × 900 px ou mais.</p>
+        <div class="img-prev img-prev--janela"><img alt="Foto atual do banner da Janela de Ofertas"><span class="tag"></span></div>
+        <div class="img-actions">
+          <label class="btn btn--primary">Trocar foto<input type="file" accept="image/*"></label>
+          <button type="button" class="btn btn--ghost" data-reset>Voltar ao padrão</button>
+        </div>
+        <div class="img-msg" role="status"></div>
+      </div>
+
+      <div class="card" data-key="imgRadar">
+        <h3>Banner do Radar de Oportunidades</h3>
+        <p class="small muted">Aparece à direita do banner bege. Use foto bem horizontal, de preferência com 1200 × 400 px ou mais. Os arcos do radar fazem parte da foto.</p>
+        <div class="img-prev img-prev--radar"><img alt="Foto atual do banner do Radar de Oportunidades"><span class="tag"></span></div>
+        <div class="img-actions">
+          <label class="btn btn--primary">Trocar foto<input type="file" accept="image/*"></label>
+          <button type="button" class="btn btn--ghost" data-reset>Voltar ao padrão</button>
+        </div>
+        <div class="img-msg" role="status"></div>
+      </div>
+
+      <div class="card">
+        <h3>Horário das ofertas</h3>
+        <p class="small muted">Linha abaixo do número de lotes no banner da Janela de Ofertas.</p>
+        <form id="fHorario" class="field" style="margin-top:1rem">
+          <label for="horario">Texto</label>
+          <input class="input" id="horario" maxlength="60">
+          <div class="img-actions" style="margin-top:.6rem">
+            <button class="btn btn--primary" type="submit">Salvar</button>
+            <button type="button" class="btn btn--ghost" id="resetHorario">Voltar ao padrão</button>
+          </div>
+          <div class="img-msg" id="msgHorario" role="status"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="notice notice--gold small mt"><span id="nP"></span><div><b>Protótipo: a configuração fica salva só neste navegador.</b> Na versão final, as fotos e textos devem ser gravados no servidor para valer para todos os visitantes, no site e no app.</div></div>
+  </main>
+</div>
+
+<script src="assets/main.js"></script>
+<script src="assets/data.js"></script>
+<script>
+EBReady(function () {
+  var I = window.EBIcons;
+  EBMountCrm('site', 'Tela de início', 'Fotos e textos dos banners · site e app');
+  document.getElementById('icOpen').innerHTML = I.arrow;
+  document.getElementById('nP').innerHTML = I.alert;
+
+  // Reduz a foto antes de guardar, para caber no armazenamento do navegador
+  function shrink(file, maxW, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var w = Math.min(maxW, img.naturalWidth), h = Math.round(img.naturalHeight * w / img.naturalWidth);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        cb(null, c.toDataURL('image/jpeg', 0.84), img.naturalWidth, img.naturalHeight);
+      };
+      img.onerror = function () { cb(new Error('Não foi possível ler essa imagem.')); };
+      img.src = r.result;
+    };
+    r.onerror = function () { cb(new Error('Não foi possível ler o arquivo.')); };
+    r.readAsDataURL(file);
+  }
+
+  function paint() {
+    var cfg = EBHomeConfig.get();
+    document.querySelectorAll('[data-key]').forEach(function (card) {
+      var k = card.dataset.key;
+      card.querySelector('.img-prev img').src = cfg[k];
+      card.querySelector('.tag').textContent = cfg.custom[k] ? 'Foto personalizada' : 'Foto padrão';
+      card.querySelector('[data-reset]').disabled = !cfg.custom[k];
+    });
+    document.getElementById('horario').value = cfg.horario;
+    document.getElementById('resetHorario').disabled = !cfg.custom.horario;
+  }
+
+  function say(el, text, ok) { el.textContent = text; el.className = 'img-msg ' + (ok ? 'ok' : 'err'); }
+
+  document.querySelectorAll('[data-key]').forEach(function (card) {
+    var k = card.dataset.key, msg = card.querySelector('.img-msg');
+    card.querySelector('input[type=file]').addEventListener('change', function () {
+      var file = this.files && this.files[0]; this.value = '';
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { say(msg, 'Escolha um arquivo de imagem (JPG, PNG ou WebP).', false); return; }
+      say(msg, 'Processando…', true);
+      shrink(file, 1800, function (err, data, w, h) {
+        if (err) { say(msg, err.message, false); return; }
+        try { EBHomeConfig.set(k, data); }
+        catch (e) { say(msg, 'Não coube no armazenamento do navegador. Tente uma imagem menor.', false); return; }
+        paint();
+        say(msg, 'Foto salva.' + (w < 1200 ? ' Atenção: a imagem tem só ' + w + ' px de largura e pode ficar borrada.' : ''), true);
+      });
+    });
+    card.querySelector('[data-reset]').addEventListener('click', function () {
+      EBHomeConfig.set(k, ''); paint(); say(msg, 'Voltou para a foto padrão.', true);
+    });
+  });
+
+  document.getElementById('fHorario').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('horario').value.trim();
+    EBHomeConfig.set('horario', v === EBHomeConfig.defaults.horario ? '' : v);
+    paint(); say(document.getElementById('msgHorario'), v ? 'Texto salvo.' : 'Texto vazio: voltou ao padrão.', true);
+  });
+  document.getElementById('resetHorario').addEventListener('click', function () {
+    EBHomeConfig.set('horario', ''); paint(); say(document.getElementById('msgHorario'), 'Voltou ao texto padrão.', true);
+  });
+
+  paint();
+});
+</script>
+</body>
+</html>

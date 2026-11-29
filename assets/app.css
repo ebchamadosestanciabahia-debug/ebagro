@@ -265,3 +265,89 @@
   .jcard .jr { border-left: none; border-top: 1px dashed var(--line); text-align: left; }
   .stepper .s span.txt { display: none; }
 }
+
+/* ---------- Ajustes de celular (revisão nov/2026) ---------- */
+/* Filhos de grid podem encolher: sem isto, tabelas e painéis largos empurram a página para fora da tela */
+.grid-2 > *, .grid-3 > *, .grid-32 > *, .grid-23 > *, .kpis > *, .crm-main > * { min-width: 0; }
+.cycle { max-width: 100%; }
+
+/* Tabelas viram cartões no celular (painel do cliente) */
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .kpi { padding: .9rem 1rem; }
+  .kpi .v { font-size: 1.7rem; }
+  .tbl-wrap--cards { border: 0; background: transparent; overflow: visible; }
+  .tbl--cards { min-width: 0 !important; width: 100%; }
+  .tbl--cards thead { display: none; }
+  .tbl--cards, .tbl--cards tbody, .tbl--cards tr, .tbl--cards td { display: block; }
+  .tbl--cards tr { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; margin-bottom: .7rem; }
+  .tbl--cards td { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .35rem 0; border: 0 !important; text-align: right; }
+  .tbl--cards td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: .82rem; font-weight: 500; text-align: left; flex-shrink: 0; }
+  .tbl--cards td:first-child { display: block; text-align: left; font-size: 1.02rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line) !important; margin-bottom: .3rem; }
+  .tbl--cards td:first-child::before { display: none; }
+  .tbl--cards td:last-child { justify-content: flex-end; padding-top: .5rem; }
+  .tbl--cards td .sub { display: block; }
+}
+
+.level h4 { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .auth { min-height: 0; }
+  .auth-main { place-items: start center; padding: 2rem 1.25rem 3rem; }
+}
+.tbl td.b { white-space: nowrap; }
+@media (max-width: 640px) {
+  .crm .card .tbl-wrap { overflow-x: auto; }
+  .crm .card .tbl { min-width: 520px !important; }
+  .crm-top .who span:first-child { display: none; }
+}
+
+.crm-main .btn { max-width: 100%; white-space: normal; text-align: center; }
+
+/* ==========================================================================
+   Revisão "espremido" no celular (nov/2026)
+   ========================================================================== */
+/* Ícone do aviso não encolhe (virava um pontinho) */
+.notice > span:first-child { flex-shrink: 0; display: grid; place-items: center; }
+/* Etapas (checklist): a etiqueta da direita não come a largura do texto */
+.ck .who { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 640px) {
+  .ck { flex-wrap: wrap; align-items: flex-start; gap: .4rem .8rem; }
+  .ck .t { flex: 1 1 calc(100% - 40px); min-width: 0; }
+  .ck .who { margin-left: 34px; }
+  /* Topo da Área do Cliente */
+  .acct-head { flex-direction: column; align-items: stretch; padding: 1.1rem; gap: 1rem; }
+  .acct-head .id { align-items: flex-start; gap: .8rem; }
+  .acct-head .av { width: 46px; height: 46px; font-size: 1.15rem; flex-shrink: 0; }
+  .acct-head .eyebrow { font-size: .66rem; letter-spacing: .14em; }
+  .acct-head .eyebrow::before { display: none; }
+  .acct-head h1 { font-size: 1.35rem; margin: .1rem 0 .3rem; }
+  .acct-head .meta { flex-wrap: wrap; gap: .3rem .5rem; font-size: .82rem; }
+  .acct-head > .row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .acct-head > .row .btn { justify-content: center; padding: .7rem .8rem; }
+  .acct-head > .row .btn:only-child { grid-column: 1 / -1; }
+  /* Abas viram pílulas que quebram linha (nada cortado na borda) */
+  .tabs { flex-wrap: wrap; gap: .45rem; border-bottom: 0; overflow: visible; margin-bottom: 1.2rem; }
+  .tabs button { border: 1.5px solid var(--line); border-radius: 100px; padding: .5rem .9rem; margin: 0; font-size: .86rem; background: #fff; }
+  .tabs button.active { background: var(--green); border-color: var(--green); color: #fff; }
+  /* Indicadores em 2 colunas com rótulo menor */
+  .kpi .l { font-size: .64rem; letter-spacing: .04em; }
+  .kpi .d { font-size: .74rem; }
+}
+/* Cabeçalho de card: título e selo/link quebram linha em vez de espremer */
+.card h3 { flex-wrap: wrap; }
+.card h3 > .btn, .card h3 > a, .card h3 > .status { white-space: nowrap; }
+.tbl .btn { white-space: nowrap; }
+@media (max-width: 640px) {
+  /* Gráfico de barras: rótulo em cima, barra embaixo */
+  .bar-row { grid-template-columns: 1fr auto; grid-template-areas: "lab num" "track track"; gap: .25rem .6rem; }
+  .bar-row .lab { grid-area: lab; }
+  .bar-row .num { grid-area: num; }
+  .bar-row .track { grid-area: track; }
+}
+@media (max-width: 360px) { .kpis { grid-template-columns: 1fr; } }
+
+/* Coluna lateral que acompanha a rolagem: só no computador, lado a lado com o formulário.
+   No celular as colunas empilham e ela ficava grudada por cima do formulário. */
+.side-sticky { position: sticky; top: 110px; }
+@media (max-width: 960px) { .side-sticky { position: static; } }
+@media (max-height: 880px) { .side-sticky { position: static; } }

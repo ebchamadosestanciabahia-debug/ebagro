@@ -21,7 +21,7 @@
   <section class="section">
     <div class="wrap grid-23" style="align-items:start">
       <!-- LATERAL: níveis -->
-      <div style="position:sticky;top:98px">
+      <div class="side-sticky">
         <span class="eyebrow">Cadastro em dois níveis</span>
         <h1 style="font-size:clamp(2rem,4vw,3rem);margin:1rem 0 .8rem">Uma conta só, para comprar e vender.</h1>
         <p class="muted" style="margin-bottom:1.6rem">Comece leve. Habilite-se para ofertar quando quiser — sem duplicar cadastro.</p>
@@ -29,12 +29,12 @@
           <div class="level" id="lv1">
             <h4><span>Nível 1 · Cadastro inicial</span><span class="status status--neutral">1 min</span></h4>
             <p class="small muted">Nome, celular/WhatsApp, e-mail e município/UF.</p>
-            <ul><li><span id="c1"></span> Navegar por Janelas e Catálogo</li><li><span id="c2"></span> Acessar o Radar de Mercado</li><li><span id="c3"></span> Registrar interesse em oportunidades</li></ul>
+            <ul><li><span id="c1"></span> Ver lotes e valores da Janela de Ofertas</li><li><span id="c2"></span> Acompanhar os lotes que recebem ofertas</li><li><span id="c3"></span> Radar de Oportunidades (a definir)</li></ul>
           </div>
           <div class="level" id="lv2">
             <h4><span>Nível 2 · Cadastro completo</span><span class="status status--pre">validação EB Agro</span></h4>
             <p class="small muted">Documentos e dados da propriedade. Validação em até 1 dia útil.</p>
-            <ul><li><span id="c4"></span> Registrar ofertas nas Janelas</li><li><span id="c5"></span> Cadastrar lotes no Catálogo</li><li><span id="c6"></span> Negociar com condução assistida</li></ul>
+            <ul><li><span id="c4"></span> Fazer ofertas na Janela de Ofertas</li><li><span id="c5"></span> Cadastrar lotes (Quero vender)</li><li><span id="c6"></span> Negociar e usar o Radar de Oportunidades</li></ul>
           </div>
         </div>
       </div>
@@ -105,7 +105,7 @@
           <div class="checklist">
             <div class="ck ok" style="cursor:default"><span class="box" id="k1"></span><span class="t">Navegação completa e Radar<small>já disponível</small></span><span class="who">Nível 1</span></div>
             <div class="ck" style="cursor:default"><span class="box"></span><span class="t">Registrar ofertas nas Janelas<small>após validação</small></span><span class="who">Nível 2</span></div>
-            <div class="ck" style="cursor:default"><span class="box"></span><span class="t">Cadastrar lotes no Catálogo de Oportunidades<small>após validação</small></span><span class="who">Nível 2</span></div>
+            <div class="ck" style="cursor:default"><span class="box"></span><span class="t">Cadastrar lotes e anunciar no Radar de Oportunidades<small>após validação</small></span><span class="who">Nível 2</span></div>
             <div class="ck" style="cursor:default"><span class="box"></span><span class="t">Negociar com condução assistida<small>após validação</small></span><span class="who">Nível 2</span></div>
           </div>
           <div class="row" style="margin-top:1.4rem"><a class="btn btn--primary btn--lg" href="conta.html">Ir para a Área do Cliente</a><a class="btn btn--ghost btn--lg" href="janelas.html">Ver Janelas</a></div>
@@ -126,7 +126,7 @@ EBReady(function () {
   document.getElementById('s3ic').innerHTML = I.clock;
 
   var qs = new URLSearchParams(location.search), next = qs.get('next');
-  if (next) document.getElementById('goNext').href = next;
+  if (next && /^[a-z0-9-]+\.html(\?[^#]*)?(#[\w-]*)?$/i.test(next)) { var gn = document.getElementById('goNext'); gn.href = next; gn.textContent = 'Continuar de onde parei'; }
 
   function show(step) {
     ['f1','s1ok','f2','s3'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });

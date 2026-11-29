@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EB Agro — Cadastrar lote</title>
-<meta name="description" content="Pré-cadastre seu lote no Catálogo de Oportunidades. A EB Agro valida, calibra o preço com o Radar e mapeia compradores antes da Janela.">
+<meta name="description" content="Anuncie seu lote na EB Agro de forma 100% online e sem custos. A EB Agro valida, calibra o preço com o Radar e mapeia compradores antes da Janela.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -20,16 +20,16 @@
 <main>
   <section class="section">
     <div class="wrap grid-23" style="align-items:start">
-      <div style="position:sticky;top:98px">
+      <div class="side-sticky">
         <span class="eyebrow">Quero vender</span>
-        <h1 style="font-size:clamp(2rem,4vw,3rem);margin:1rem 0 .8rem">Pré-cadastre seu lote no Catálogo.</h1>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);margin:1rem 0 .8rem">Anuncie seu lote.</h1>
         <p class="muted" style="margin-bottom:1.6rem">Nada de vitrine parada: a EB Agro valida o lote, calibra o preço com o Radar e mapeia compradores <b>antes</b> de abrir a Janela.</p>
         <div class="checklist">
           <div class="ck ok" style="cursor:default"><span class="box" id="k1"></span><span class="t">1 · Pré-cadastro<small>você preenche os dados abaixo</small></span><span class="who">Você</span></div>
           <div class="ck" style="cursor:default"><span class="box">2</span><span class="t">Análise e validação<small>equipe EB Agro · até 1 dia útil</small></span><span class="who">EB Agro</span></div>
-          <div class="ck" style="cursor:default"><span class="box">3</span><span class="t">Catálogo de Oportunidades<small>até 10 dias medindo interesse</small></span><span class="who">Plataforma</span></div>
+          <div class="ck" style="cursor:default"><span class="box">3</span><span class="t">Radar de Oportunidades<small>anúncio gratuito medindo interesse</small></span><span class="who">Plataforma</span></div>
           <div class="ck" style="cursor:default"><span class="box">4</span><span class="t">Checklist bloqueante<small>filmado · pesado · validado · preço · compradores</small></span><span class="who">Campo + Comercial</span></div>
-          <div class="ck" style="cursor:default"><span class="box">5</span><span class="t">Janela de Ofertas<small>08h–18h · fechamento assistido</small></span><span class="who">Consultor</span></div>
+          <div class="ck" style="cursor:default"><span class="box">5</span><span class="t">Janela de Ofertas<small>ofertas das 8h às 20h · até 5 dias</small></span><span class="who">Consultor</span></div>
         </div>
         <div class="notice notice--gold mt"><span id="nG"></span><div><b>Taxa de serviço do vendedor: 2,5%</b> sobre o negócio fechado. Pagamento à vista, conduzido pela EB Agro via Acertos EB.</div></div>
       </div>
@@ -43,10 +43,10 @@
           </div>
           <div class="field-row">
             <div class="field"><label>Raça <span class="req">*</span></label><select class="select" required><option value="">Selecione</option><option>Nelore</option><option>Nelore P.O</option><option>Brangus</option><option>Senepol</option><option>½ Aberdeen Angus</option><option>½ Senepol</option><option>Brahmanel</option><option>Anelorado</option><option>Cruzamento Industrial</option></select></div>
-            <div class="field"><label>Quantidade (cab.) <span class="req">*</span></label><input class="input" type="number" min="1" required placeholder="Ex.: 30"></div>
+            <div class="field"><label for="qtd">Quantidade (cab.) <span class="req">*</span></label><input class="input" id="qtd" type="number" min="1" inputmode="numeric" required placeholder="Ex.: 30"></div>
           </div>
           <div class="field-row">
-            <div class="field"><label>Peso médio estimado (kg) <span class="req">*</span></label><input class="input" type="text" required placeholder="Ex.: 230"></div>
+            <div class="field"><label for="peso">Peso médio estimado (kg) <span class="req">*</span></label><input class="input" id="peso" type="text" inputmode="decimal" required placeholder="Ex.: 370"></div>
             <div class="field"><label>Idade média</label><select class="select"><option>12–18 meses</option><option>18–24 meses</option><option>24–36 meses</option><option>Acima de 36 meses</option></select></div>
           </div>
           <div class="field-row">
@@ -54,7 +54,10 @@
             <div class="field"><label>Região do piloto <span class="req">*</span></label><select class="select" required><option value="">Selecione</option><option>Sul (MT)</option><option>Baixada (MT)</option><option>Guaporé (MT)</option></select></div>
           </div>
           <div class="field-row">
-            <div class="field"><label>Preço mínimo desejado (R$/kg) <span class="hint">privado</span></label><div class="money-wrap"><input class="input" type="text" placeholder="Ex.: 16,20"><span class="suffix">R$/kg</span></div></div>
+            <div class="field"><label for="preco">Preço pretendido</label>
+              <div class="segment" id="unid" style="width:100%" role="group" aria-label="Unidade do preço"><button type="button" class="active" data-value="kg" style="flex:1">R$/kg</button><button type="button" data-value="cab" style="flex:1">R$/cabeça</button></div>
+              <div class="money-wrap" style="margin-top:.5rem"><input class="input" id="preco" type="text" inputmode="decimal" placeholder="Ex.: 14,80"><span class="suffix" id="precoSuf">R$/kg</span></div>
+              <span class="hint" id="precoConv" aria-live="polite">Informe o peso médio para converter automaticamente.</span></div>
             <div class="field"><label>Disponibilidade</label><select class="select"><option>Imediata</option><option>Em até 15 dias</option><option>Em até 30 dias</option></select></div>
           </div>
           <div class="field"><label>Fotos / vídeo prévio</label>
@@ -68,8 +71,8 @@
           <div style="width:64px;height:64px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 1rem" id="okIc"></div>
           <h2 style="font-size:1.6rem">Pré-cadastro enviado!</h2>
           <p class="muted" style="margin:.5rem 0 1rem">Código <b class="navy">OP-124</b> · <span id="okSt"></span></p>
-          <p class="muted small" style="max-width:44ch;margin:0 auto 1.4rem">Seu consultor entra em contato no mesmo dia útil para validar os dados e agendar a filmagem/pesagem. Depois disso, o lote entra no Catálogo por até 10 dias.</p>
-          <div class="row" style="justify-content:center"><a class="btn btn--primary" href="conta.html">Acompanhar em Meus lotes</a><a class="btn btn--ghost" href="oportunidades.html">Ver o Catálogo</a></div>
+          <p class="muted small" style="max-width:44ch;margin:0 auto 1.4rem">Seu consultor entra em contato no mesmo dia útil para validar os dados e agendar a filmagem/pesagem. Depois disso, o lote é publicado no Radar de Oportunidades.</p>
+          <div class="row" style="justify-content:center"><a class="btn btn--primary" href="conta.html">Acompanhar em Meus lotes</a><a class="btn btn--ghost" href="oportunidades.html">Ver o Radar de Oportunidades</a></div>
         </div>
       </div>
     </div>
@@ -91,6 +94,27 @@ EBReady(function () {
       : ['Cadastro em validação', 'Assim que a EB Agro validar seus dados, o cadastro de lotes é liberado.', 'conta.html', 'Ver status'];
     document.getElementById('box').insertAdjacentHTML('afterbegin', '<div class="gate-cover"><span class="lock">' + I.lock + '</span><b>' + msg[0] + '</b><p>' + msg[1] + '</p><a class="btn btn--primary" href="' + msg[2] + '">' + msg[3] + '</a></div>');
   }
+  // Preço pretendido: alterna R$/kg e R$/cabeça e converte pelo peso médio (slide 16)
+  var unid = 'kg', fmt = EBfmt;
+  var pn = function (v) { v = String(v || '').trim().replace(/\./g, '').replace(',', '.'); return parseFloat(v); };
+  var precoEl = document.getElementById('preco'), pesoEl = document.getElementById('peso'), conv = document.getElementById('precoConv');
+  function convert() {
+    var p = pn(precoEl.value), kg = pn(pesoEl.value);
+    if (!(kg > 0)) { conv.textContent = 'Informe o peso médio para converter automaticamente.'; return; }
+    if (!(p > 0)) { conv.textContent = 'Peso médio de ' + fmt(kg) + ' kg.'; return; }
+    conv.innerHTML = unid === 'kg' ? 'Equivale a <b>R$ ' + fmt(p * kg) + '/cabeça</b> (' + fmt(kg) + ' kg).' : 'Equivale a <b>R$ ' + fmt(p / kg) + '/kg</b> (' + fmt(kg) + ' kg).';
+  }
+  document.getElementById('unid').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.dataset.value === unid) return;
+    var p = pn(precoEl.value), kg = pn(pesoEl.value);
+    unid = b.dataset.value;
+    document.getElementById('precoSuf').textContent = unid === 'kg' ? 'R$/kg' : 'R$/cab.';
+    precoEl.placeholder = unid === 'kg' ? 'Ex.: 14,80' : 'Ex.: 5.476,00';
+    if (p > 0 && kg > 0) precoEl.value = fmt(unid === 'kg' ? p / kg : p * kg);   // converte o valor já digitado
+    convert();
+  });
+  precoEl.addEventListener('input', convert); pesoEl.addEventListener('input', convert);
+
   document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); this.style.display = 'none'; document.getElementById('ok').style.display = 'block'; });
   EBDemoBar();
 });

@@ -11,6 +11,34 @@
   };
   window.EBLogo = LOGO;
 
+  /* ---------- Configuração da tela de início (fotos e textos editáveis no CRM) ----------
+     Protótipo: fica salvo no navegador (localStorage). Em produção, trocar por API/Storage. */
+  const HOME_KEY = 'eb_home_cfg';
+  const HOME_DEFAULTS = {
+    imgJanela: 'assets/img/home-janela.jpg',
+    imgRadar:  'assets/img/home-radar.jpg',
+    horario:   'Ofertas hoje até as 20h',
+  };
+  window.EBHomeConfig = {
+    defaults: HOME_DEFAULTS,
+    get() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(HOME_KEY) || '{}') || {}; } catch (e) {}
+      const out = {};
+      Object.keys(HOME_DEFAULTS).forEach(k => { out[k] = saved[k] || HOME_DEFAULTS[k]; });
+      out.custom = saved;
+      return out;
+    },
+    /* Grava um campo; valor vazio volta ao padrão. Lança erro se o navegador não tiver espaço. */
+    set(key, value) {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(HOME_KEY) || '{}') || {}; } catch (e) {}
+      if (value) saved[key] = value; else delete saved[key];
+      localStorage.setItem(HOME_KEY, JSON.stringify(saved));
+    },
+    reset() { try { localStorage.removeItem(HOME_KEY); } catch (e) {} },
+  };
+
   /* ---------- Icons ---------- */
   const I = {
     animals: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c0-1 .5-2 1.5-2S7 9 7 10m10 0c0-1 .5-2 1.5-2S20 9 20 10"/><path d="M5 9c-1-2-1-4 0-5m14 5c1-2 1-4 0-5"/><path d="M7 10c0 3 2 6 5 6s5-3 5-6"/><path d="M9.5 13.5h.01M14.5 13.5h.01"/></svg>',
@@ -39,6 +67,10 @@
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
     truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    search: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="17"/><path d="M38.5 38.5L57 57"/></svg>',
+    cowPlus: '<svg viewBox="6 8 136 104" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 25C49 15 61 12 73 12S97 15 100 25C113 21 127 25 136 33C127 42 111 45 98 42C96 55 93 66 90.5 75.5C94 80 94 88 90 92.5C87 96.5 81 97 73 97S59 96.5 56 92.5C52 88 52 80 55.5 75.5C53 66 50 55 48 42C35 45 19 42 10 33C19 25 33 21 46 25Z"/><path d="M61 90C61 84 66 81 73 81S85 84 85 90"/><path d="M61 90c1.6-3.4 6.2-3 6 .4M85 90c-1.6-3.4-6.2-3-6 .4"/><circle cx="117" cy="90" r="18.5" fill="var(--paper, #FBF9F5)"/><path d="M117 80.5v19M107.5 90h19"/></svg>',
   };
   window.EBIcons = I;
 
@@ -57,7 +89,7 @@
       '<circle cx="60" cy="60" r="51" fill="none" stroke="#B2903E" stroke-width="1.4" opacity=".9"/>' +
       '<path d="M20 84Q60 76 100 84" stroke="#238246" stroke-width="3" stroke-linecap="round" fill="none" opacity=".95"/>' +
       '<g transform="translate(18.6 28.5) scale(.36)">' + window.EBBull('#F5F0EB', 1) + '</g>' +
-      '<text x="60" y="103" text-anchor="middle" font-family="Archivo, sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4" fill="#B2903E">EB AGRO</text>' +
+      '<text x="60" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4" fill="#B2903E">EB AGRO</text>' +
       '</svg>';
   };
 
@@ -130,6 +162,7 @@
   function currentPage() {
     const p = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
     if (p === 'janela') return 'janelas';           // detalhe herda o destaque da listagem
+    if (p === 'anuncio') return 'oportunidades';
     if (p === 'cadastrar-lote') return 'conta';
     return p;
   }
@@ -137,31 +170,28 @@
   function header() {
     const page = currentPage();
     const link = (href, label, key) => `<a href="${href}" class="${page === key ? 'active' : ''}">${label}</a>`;
+    /* Ícone de usuário: abre a página de login/conta; estando nela, vira um × que fecha (volta à página anterior) */
+    const userBtn = (href, label, open, extra) => open
+      ? `<a class="nav-user is-open ${extra}" href="index.html" data-close aria-label="Fechar e voltar" title="Fechar">${I.close}</a>`
+      : `<a class="nav-user ${extra}" href="${href}" aria-label="${label}" title="${label}">${I.user}</a>`;
+    let logged = false;
+    try { logged = (localStorage.getItem('eb_level') || 'visitante') !== 'visitante'; } catch (e) {}
     return `<header class="site-header">
       <div class="wrap nav">
         <a class="brand" href="index.html" aria-label="EB Agro — início">${LOGO(false)}</a>
-        <nav class="nav-links">
-          ${link('index.html', 'Home', 'index')}
-          ${link('oportunidades.html', 'Oportunidades', 'oportunidades')}
+        <nav class="nav-links" aria-label="Principal">
+          ${link('index.html', 'Início', 'index')}
           ${link('janelas.html', 'Janelas de Ofertas', 'janelas')}
-          ${link('radar.html', 'Radar de Mercado', 'radar')}
+          ${link('oportunidades.html', 'Oportunidades', 'oportunidades')}
           ${link('como-funciona.html', 'Como Funciona', 'como-funciona')}
         </nav>
         <div class="nav-actions">
-          <a class="nav-login" href="login.html">Entrar</a>
-          <a class="btn btn--primary" href="cadastrar.html">Cadastrar</a>
-          <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+          ${logged
+            ? userBtn('conta.html', 'Área do Cliente', page === 'conta', '')
+            : `<a class="nav-login" href="login.html">Entrar</a>
+               <a class="btn btn--forest nav-signup" href="cadastrar.html">Cadastrar</a>
+               ${userBtn('login.html', 'Entrar ou cadastrar', page === 'login' || page === 'cadastrar', 'nav-user--guest')}`}
         </div>
-      </div>
-      <div class="nav-mobile">
-        <a href="index.html">Home</a>
-        <a href="oportunidades.html">Catálogo de Oportunidades</a>
-        <a href="janelas.html">Janelas de Ofertas</a>
-        <a href="radar.html">Radar de Mercado</a>
-        <a href="como-funciona.html">Como Funciona</a>
-        <a href="conta.html">Área do Cliente</a>
-        <a href="login.html">Entrar</a>
-        <a class="btn btn--primary" href="cadastrar.html">Cadastrar agora</a>
       </div>
     </header>`;
   }
@@ -182,7 +212,7 @@
           <div>
             <h4>Plataforma</h4>
             <ul class="footer-links">
-              <li><a href="oportunidades.html">Catálogo de Oportunidades</a></li>
+              <li><a href="oportunidades.html">Radar de Oportunidades</a></li>
               <li><a href="janelas.html">Janelas de Ofertas</a></li>
               <li><a href="radar.html">Radar de Mercado</a></li>
               <li><a href="conta.html">Área do Cliente</a></li>
@@ -228,24 +258,99 @@
     </svg>`;
   };
 
+  /* ---------- Transições entre páginas e indicador deslizante dos menus ----------
+     Navegadores com View Transitions entre documentos (Chrome/Edge 126+, Safari 18.2+) usam a
+     regra @view-transition do CSS. Nos demais (ex.: Firefox) a página faz fade de saída/entrada. */
+  const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HAS_VT = 'onpagereveal' in window;
+  if (!HAS_VT && !REDUCED) document.documentElement.classList.add('eb-fade');
+  const LEAVE_MS = 260;
+
+  function leaveTo(href) {
+    if (!HAS_VT && !REDUCED) document.documentElement.classList.add('eb-leaving');
+    setTimeout(() => { location.href = href; }, REDUCED ? 0 : LEAVE_MS);
+  }
+  window.EBLeaveTo = leaveTo;
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) document.documentElement.classList.remove('eb-leaving'); });
+
+  /* Sem View Transitions nativas: fade de saída também nos demais links internos (cards, botões) */
+  if (!HAS_VT && !REDUCED) {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      e.preventDefault();
+      leaveTo(a.href);
+    });
+  }
+
+  /* Cria um indicador que fica atrás do item ativo e desliza até o item clicado antes de trocar de página */
+  window.EBNavSlider = function (container, itemSel, cls) {
+    if (!container) return;
+    const items = () => Array.from(container.querySelectorAll(itemSel));
+    const ind = document.createElement('span');
+    ind.className = 'nav-ind ' + cls;
+    ind.setAttribute('aria-hidden', 'true');
+    container.appendChild(ind);
+    const original = items().find(a => a.classList.contains('active')) || null;
+
+    function place(target, animate) {
+      if (!target || !target.offsetParent) { ind.style.opacity = '0'; return; }
+      if (!animate) ind.style.transition = 'none';
+      ind.style.opacity = '1';
+      ind.style.top = target.offsetTop + 'px';
+      ind.style.left = target.offsetLeft + 'px';
+      ind.style.width = target.offsetWidth + 'px';
+      ind.style.height = target.offsetHeight + 'px';
+      if (!animate) { ind.offsetWidth; ind.style.transition = ''; }
+    }
+    const current = () => items().find(a => a.classList.contains('active'));
+    place(current(), false);
+    window.addEventListener('resize', () => place(current(), false));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(current(), false));
+
+    container.addEventListener('click', (e) => {
+      const a = e.target.closest(itemSel);
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== '_self') return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search) {
+        if (url.hash) return;           // âncora na mesma página: comportamento normal
+        e.preventDefault(); return;     // já está nesta página
+      }
+      e.preventDefault();
+      items().forEach(x => x.classList.toggle('active', x === a));
+      place(a, true);
+      leaveTo(a.href);
+    });
+
+    // Voltar pelo navegador (bfcache): restaura o item ativo original
+    window.addEventListener('pageshow', (ev) => {
+      if (!ev.persisted) return;
+      document.documentElement.classList.remove('eb-leaving');
+      items().forEach(x => x.classList.toggle('active', x === original));
+      place(original, false);
+    });
+  };
+
   /* ---------- Mount + interactions ---------- */
   function mount() {
     const h = document.querySelector('[data-header]');
     if (h) h.outerHTML = header();
     const f = document.querySelector('[data-footer]');
     if (f) f.outerHTML = footer();
-
-    // Nav toggle
-    const toggle = document.querySelector('.nav-toggle');
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        document.body.classList.toggle('nav-open');
-        const open = document.body.classList.contains('nav-open');
-        toggle.setAttribute('aria-expanded', open);
-      });
-      document.querySelectorAll('.nav-mobile a').forEach(a =>
-        a.addEventListener('click', () => document.body.classList.remove('nav-open')));
-    }
+    window.EBNavSlider(document.querySelector('.site-header .nav-links'), 'a', 'nav-pill');
+    document.querySelectorAll('.nav-user[data-close]').forEach(a => a.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      let back = false;
+      try { const r = new URL(document.referrer); back = r.origin === location.origin && r.pathname !== location.pathname; } catch (err) {}
+      if (back && history.length > 1) history.back(); else window.EBLeaveTo('index.html');
+    }));
 
     // Header shadow on scroll
     const head = document.querySelector('.site-header');
@@ -257,7 +362,11 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    // O que já está visível ao carregar aparece direto (senão, itens no rodapé de páginas sem rolagem nunca apareciam)
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+      else io.observe(el);
+    });
 
     // Favorite buttons (delegated)
     document.addEventListener('click', (e) => {

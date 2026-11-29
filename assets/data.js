@@ -9,6 +9,10 @@
 
   /* ---------- Ícones extras ---------- */
   Object.assign(I, {
+    minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.86l12.5-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg>',
+    chevDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+    image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
@@ -32,7 +36,7 @@
   window.EBCycle = [
     { k: 'pre-demanda',  l: 'Pré-demanda',  s: 'compradores mapeados' },
     { k: 'pre-abertura', l: 'Pré-abertura', s: 'checklist bloqueante' },
-    { k: 'aberta',       l: 'Aberta',       s: '08h às 18h' },
+    { k: 'aberta',       l: 'Aberta',       s: '8h às 20h' },
     { k: 'fechamento',   l: 'Fechamento',   s: 'aceite assistido' },
     { k: 'pos-janela',   l: 'Pós-Janela',   s: 'Acertos EB · SLI' },
   ];
@@ -40,7 +44,7 @@
   const S = {
     'pre-demanda':  { l: 'Pré-demanda',       c: 'status--pre' },
     'pre-abertura': { l: 'Pré-abertura',      c: 'status--pre' },
-    'aberta':       { l: 'Aberta · 08h–18h',  c: 'status--aberta' },
+    'aberta':       { l: 'Aberta · 8h–20h',   c: 'status--aberta' },
     'fechamento':   { l: 'Em fechamento',     c: 'status--info' },
     'pos-janela':   { l: 'Pós-Janela',        c: 'status--pos' },
     'fechada':      { l: 'Encerrada',         c: 'status--fechada' },
@@ -56,8 +60,9 @@
     // Ofertas
     'enviada':      { l: 'Enviada',           c: 'status--info' },
     'em-conducao':  { l: 'Em condução',       c: 'status--warn' },
+    'superada':     { l: 'Superada',          c: 'status--warn' },
     'aceita':       { l: 'Aceita',            c: 'status--ok' },
-    'recusada':     { l: 'Não aceita',        c: 'status--fechada' },
+    'recusada':     { l: 'Recusada',          c: 'status--fechada' },
     // Integrações / exceções
     'ativo':        { l: 'Ativo',             c: 'status--ok' },
     'homologacao':  { l: 'Em homologação',    c: 'status--warn' },
@@ -75,11 +80,12 @@
     { t: 'Preço calibrado',                      s: 'referência do Radar + alinhamento com vendedor', who: 'Comercial' },
     { t: 'Compradores compatíveis mapeados',     s: 'mín. 10 com interesse real (Pré-venda)',         who: 'Pré-venda' },
     { t: 'Responsável definido',                 s: 'consultor que conduz a Janela',                  who: 'Gestão' },
-    { t: 'Horário definido',                     s: 'abertura 08h · fechamento 18h',                  who: 'Gestão' },
+    { t: 'Horário definido',                     s: 'ofertas das 8h às 20h · até 5 dias',             who: 'Gestão' },
   ];
 
   /* ---------- Janelas de Ofertas ---------- */
   window.EBJanelas = [
+    { id: 'JAN-0927', lote: '0004', title: '55 Machos Nelore',           cat: 'Corte',    sexo: 'Macho', qty: 55, peso: '370,00', raca: 'Nelore',           loc: 'Rondonópolis/MT',       regiao: 'Sul',     status: 'aberta',       data: '27/11/2026', precoRef: '14,60', melhor: '14,80', ofertas: 3, mapeados: 15, ativados: 10, resp: 'Ana P.',    ck: [1,1,1,1,1,1,1] },
     { id: 'JAN-0924', lote: '0224', title: '30 Machos Nelore',           cat: 'Corte',    sexo: 'Macho', qty: 30, peso: '223,00', raca: 'Nelore',           loc: 'Rosário Oeste/MT',      regiao: 'Baixada', status: 'aberta',       data: '24/09/2026', precoRef: '16,50', melhor: '16,80', ofertas: 4, mapeados: 14, ativados: 9,  resp: 'Carlos M.', ck: [1,1,1,1,1,1,1] },
     { id: 'JAN-0925', lote: '0242', title: '25 Machos ½ Angus',          cat: 'Genética', sexo: 'Macho', qty: 25, peso: '341,00', raca: '½ Aberdeen Angus', loc: 'Cáceres/MT',            regiao: 'Baixada', status: 'pre-abertura', data: '25/09/2026', precoRef: '18,40', melhor: null,    ofertas: 0, mapeados: 11, ativados: 0,  resp: 'Ana P.',    ck: [1,1,1,1,0,1,1] },
     { id: 'JAN-0926', lote: '0248', title: '60 Fêmeas Nelore P.O',       cat: 'Genética', sexo: 'Fêmea', qty: 60, peso: '295,00', raca: 'Nelore P.O',       loc: 'Pontes e Lacerda/MT',   regiao: 'Guaporé', status: 'pre-demanda',  data: '26/09/2026', precoRef: '19,10', melhor: null,    ofertas: 0, mapeados: 6,  ativados: 0,  resp: 'Carlos M.', ck: [1,1,0,0,0,1,0] },
@@ -90,6 +96,8 @@
 
   /* ---------- Catálogo de Oportunidades (pré-cadastro, 10 dias) ---------- */
   window.EBOportunidades = [
+    { id: 'OP-008', title: '25 Vacas Paridas Nelore', cat: 'Vaca parida', sexo: 'Fêmea', qty: 25, peso: '494,00', raca: 'Nelore',  loc: 'Gaúcha do Norte/MT',          regiao: 'Norte',   publicado: '23/11/2026', restam: 8,  interessados: 5,  status: 'ativa' },
+    { id: 'OP-006', title: '120 Machos Nelore',     cat: 'Corte',    sexo: 'Macho', qty: 120, peso: '300,00', raca: 'Nelore',   loc: 'Pontes e Lacerda/MT',          regiao: 'Guaporé', publicado: '21/11/2026', restam: 6,  interessados: 11, status: 'ativa' },
     { id: 'OP-118', title: '48 Fêmeas Brangus',     cat: 'Genética', sexo: 'Fêmea', qty: 48, peso: '318,50', raca: 'Brangus',   loc: 'Poconé/MT',                    regiao: 'Baixada', publicado: '14/09/2026', restam: 6,  interessados: 9,  status: 'ativa' },
     { id: 'OP-121', title: '55 Fêmeas ½ Senepol',   cat: 'Corte',    sexo: 'Fêmea', qty: 55, peso: '302,00', raca: '½ Senepol', loc: 'Primavera do Leste/MT',        regiao: 'Sul',     publicado: '17/09/2026', restam: 9,  interessados: 3,  status: 'ativa' },
     { id: 'OP-115', title: '90 Machos Anelorado',   cat: 'Corte',    sexo: 'Macho', qty: 90, peso: '210,00', raca: 'Anelorado', loc: 'Comodoro/MT',                  regiao: 'Guaporé', publicado: '11/09/2026', restam: 2,  interessados: 14, status: 'ativa' },
@@ -97,6 +105,221 @@
     { id: 'OP-109', title: '60 Fêmeas Nelore P.O',  cat: 'Genética', sexo: 'Fêmea', qty: 60, peso: '295,00', raca: 'Nelore P.O',loc: 'Pontes e Lacerda/MT',          regiao: 'Guaporé', publicado: '05/09/2026', restam: 0,  interessados: 12, status: 'migrada', janela: 'JAN-0926' },
     { id: 'OP-104', title: '22 Machos Brangus',     cat: 'Corte',    sexo: 'Macho', qty: 22, peso: '288,00', raca: 'Brangus',   loc: 'Alto Araguaia/MT',             regiao: 'Sul',     publicado: '01/09/2026', restam: 0,  interessados: 2,  status: 'expirada' },
   ];
+
+  /* ==========================================================================
+     Layout v2 (reunião nov/2026) — regras, permissões e dados das telas públicas
+     ========================================================================== */
+
+  /* Regras da Janela de Ofertas (slide 8). O slide 18 ainda pede decisão entre
+     8h–20h / até 5 dias (Como Funciona) e corte às 18h / 1 a 3 dias (chamado). */
+  window.EBRules = {
+    horaAbre: 8, horaFecha: 20,      // ofertas das 8h às 20h
+    diasMax: 5,                      // um lote fica até 5 dias no ar
+    respostaH: 24,                   // oferta aceita ou recusada em até 24 h
+    passo: 0.10,                     // passo dos botões − e + (R$/kg). A DEFINIR
+    comissaoComprador: 0.025,        // exibida em R$ (slide 12: 2,5% → R$ 7.580,38)
+    comissaoVendedor: 0.025,         // premissa: vendedor também vê a dele em R$
+    radarNivel1: true,               // nível 1 no Radar: "A definir" (slide 6)
+    pagamento: 'À vista',
+  };
+
+  /* Permissões por nível de cadastro (slide 6) */
+  window.EBCan = function (action, lv) {
+    lv = lv || window.EBSession.level;
+    const completo = lv === 'validado';
+    switch (action) {
+      case 'verLotes':      return true;
+      case 'verPreco':      return lv !== 'visitante';   // visitante não vê preço,
+      case 'verDetalhes':   return lv !== 'visitante';   // nem detalhes,
+      case 'verLocal':      return lv !== 'visitante';   // nem localização
+      case 'ofertar':       return completo;
+      case 'cadastrarLote': return completo;
+      case 'radar':         return lv === 'visitante' ? false : (completo || window.EBRules.radarNivel1);
+      default:              return completo;
+    }
+  };
+
+  /* O que mostrar quando a ação não é permitida */
+  window.EBGateInfo = function (action, next) {
+    const lv = window.EBSession.level;
+    const n = encodeURIComponent(next || (location.pathname.split('/').pop() + location.search));
+    const verbo = { ofertar: 'fazer ofertas', cadastrarLote: 'anunciar seu lote', radar: 'usar o Radar de Oportunidades', verDetalhes: 'ver os detalhes do lote', verPreco: 'ver os valores' }[action] || 'continuar';
+    if (lv === 'visitante') return { t: 'Entre para ' + verbo, p: 'Faça login ou crie sua conta grátis em 1 minuto. Depois você volta direto para cá.', cta: 'Entrar', href: 'login.html?next=' + n, cta2: 'Criar conta', href2: 'cadastrar.html?next=' + n };
+    if (lv === 'inicial') return { t: 'Complete seu cadastro para ' + verbo, p: 'Envie documentos e dados da propriedade. Depois da validação da EB Agro, você pode ofertar, anunciar e negociar.', cta: 'Completar cadastro', href: 'cadastrar.html?step=2&next=' + n };
+    return { t: 'Seu cadastro está em validação', p: 'Assim que a EB Agro validar seus dados você poderá ' + verbo + '. Acompanhe na Área do Cliente.', cta: 'Ir para a Área do Cliente', href: 'conta.html' };
+  };
+
+  /* Janela modal de aviso (login, cadastro completo, validação) */
+  window.EBGate = function (action, next) {
+    const g = window.EBGateInfo(action, next);
+    let m = document.getElementById('ebGate');
+    if (!m) { m = document.createElement('div'); m.id = 'ebGate'; m.className = 'eb-sheet'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); document.body.appendChild(m); }
+    m.innerHTML = '<div class="eb-sheet__box"><button class="eb-sheet__x" type="button" aria-label="Fechar">' + I.close + '</button>' +
+      '<span class="eb-sheet__ic">' + I.lock + '</span><h3>' + g.t + '</h3><p>' + g.p + '</p>' +
+      '<div class="eb-sheet__act"><a class="btn btn--primary btn--block" href="' + g.href + '">' + g.cta + '</a>' + (g.href2 ? '<a class="btn btn--ghost btn--block" href="' + g.href2 + '">' + g.cta2 + '</a>' : '') + '</div></div>';
+    const close = () => m.classList.remove('open');
+    m.querySelector('.eb-sheet__x').onclick = close;
+    m.onclick = e => { if (e.target === m) close(); };
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
+    requestAnimationFrame(() => m.classList.add('open'));
+    m.querySelector('.btn').focus({ preventScroll: true });
+    return false;
+  };
+  /* Atalho: true se pode; senão abre o aviso */
+  window.EBAllow = function (action, next) { return window.EBCan(action) ? true : window.EBGate(action, next); };
+
+  /* ---------- Dados extras dos lotes da Janela (visualizações, prazos, anotações, validação) ---------- */
+  const LOTE_EXTRA = {
+    'JAN-0927': { views: 30, fechaDias: 1, abreDiasAntes: 2, anot: 'Machos Nelore filhos de touros PO, criados a pasto. Lote homogêneo, com vacinação em dia e manejo sanitário completo. Animais disponíveis para embarque imediato após o fechamento da janela.', val: [1, 1, 1], pesoEmbarque: true },
+    'JAN-0924': { views: 41, fechaDias: 3, abreDiasAntes: 1, anot: 'Machos Nelore desmamados, recria a pasto com suplementação. Vacinação contra aftosa e brucelose em dia. Embarque em até 5 dias após o aceite.', val: [1, 0, 1], pesoEmbarque: false },
+    'JAN-0919': { views: 64, fechaDias: 0, abreDiasAntes: 4, anot: 'Cruzamento industrial (Angus × Nelore) em terminação. Lote uniforme, manejo sanitário completo e pesagem prevista no embarque.', val: [1, 1, 1], pesoEmbarque: true },
+  };
+  const pad6 = s => String(s).replace(/\D/g, '').padStart(6, '0');
+  const brl = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  window.EBfmt = brl;
+
+  function store(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  window.EBStore = { get: store, set: save };
+
+  /* Lote público da Janela, com tudo calculado */
+  window.EBLote = function (j) {
+    const x = LOTE_EXTRA[j.id] || { views: 12, fechaDias: 2, abreDiasAntes: 1, anot: '', val: j.ck.slice(0, 3), pesoEmbarque: false };
+    const code = 'LT-' + pad6(j.lote);
+    const peso = num(j.peso);
+    const minhas = store('eb_ofertas').filter(o => o.code === code);
+    const minha = minhas.length ? Math.max.apply(null, minhas.map(o => o.preco)) : 0;
+    const base = num(j.melhor || j.precoRef);
+    const oferta = Math.max(base, minha);
+    const fecha = new Date(); fecha.setHours(window.EBRules.horaFecha, 0, 0, 0); fecha.setDate(fecha.getDate() + x.fechaDias);
+    const abre = new Date(fecha); abre.setDate(abre.getDate() - x.fechaDias - x.abreDiasAntes); abre.setHours(window.EBRules.horaAbre, 0, 0, 0);
+    const ms = Math.max(0, fecha - new Date());
+    return Object.assign({}, j, x, {
+      code, pesoN: peso, oferta, porCabeca: oferta * peso, minha,
+      ofertasN: j.ofertas + minhas.length,
+      fecha, abre, restD: Math.floor(ms / 864e5), restH: Math.floor((ms % 864e5) / 36e5),
+      aberta: j.status === 'aberta' || j.status === 'fechamento',
+      sugerida: Math.round((oferta + window.EBRules.passo) * 100) / 100,
+    });
+  };
+  window.EBLotesAbertos = () => window.EBJanelas.filter(j => j.status === 'aberta' || j.status === 'fechamento').map(window.EBLote);
+  window.EBLotePorCodigo = function (c) {
+    const j = window.EBJanelas.find(x => x.id === c || 'LT-' + pad6(x.lote) === c);
+    return j ? window.EBLote(j) : null;
+  };
+  const dt = d => d.toLocaleDateString('pt-BR');
+  const dth = d => dt(d) + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  window.EBdt = dt; window.EBdth = dth;
+
+  /* Cronômetro "Encerra em" */
+  window.EBTimer = function (l) {
+    return '<div class="lt-timer"><span class="lt-timer__l">' + I.clock + 'Encerra em</span>' +
+      '<span class="lt-timer__n"><b>' + String(l.restD).padStart(2, '0') + '</b><small>' + (l.restD === 1 ? 'dia' : 'dias') + '</small></span>' +
+      '<span class="lt-timer__n"><b>' + String(l.restH).padStart(2, '0') + '</b><small>horas</small></span></div>';
+  };
+  window.EBValBadges = function (l) {
+    const b = [['Filmado EB Agro', I.video], ['Pesagem ao Embarque', I.scale], ['Validado', I.shield]];
+    return '<div class="lt-badges">' + b.filter((x, i) => i === 1 ? l.pesoEmbarque : l.val[i]).map(x => '<span class="lt-badge">' + x[1] + x[0] + '</span>').join('') + '</div>';
+  };
+
+  /* Card horizontal da listagem da Janela (slide 9) */
+  window.EBLoteRow = function (l) {
+    const can = window.EBCan('verPreco');
+    const href = 'janela.html?lote=' + l.code;
+    return '<article class="lt-row" data-raca="' + l.raca + '" data-cat="' + l.cat + '" data-regiao="' + l.regiao + '">' +
+      '<a class="lt-row__media lt-pattern" href="' + href + '" data-need="verDetalhes" aria-label="Ver ' + l.title + '">' + window.EBTimer(l) +
+        (l.val[2] ? '<span class="lt-valid">' + I.shield + 'Validado</span>' : '') + '</a>' +
+      '<div class="lt-row__body">' +
+        '<h3><a href="' + href + '" data-need="verDetalhes">' + l.title + '</a></h3>' +
+        '<div class="lt-boxes">' +
+          '<div class="lt-box"><span>' + (l.pesoEmbarque ? 'Peso médio estimado' : 'Peso médio') + '</span><b>' + l.peso + ' kg</b></div>' +
+          '<div class="lt-box"><span>Localização</span><b>' + (window.EBCan('verLocal') ? l.loc.replace('/', ' / ') : '<i class="lt-lock">' + I.lock + 'Entre para ver</i>') + '</b></div>' +
+        '</div>' +
+        '<div class="lt-meta"><span class="lt-code">Lote ' + l.code + '</span><span>' + I.eye + '<b>' + l.views + '</b> visualizações</span></div>' +
+      '</div>' +
+      '<div class="lt-row__offer">' +
+        '<span class="lt-k">Oferta atual</span>' +
+        (can ? '<div class="lt-price">R$ ' + brl(l.oferta) + ' <small>/kg</small></div>' : '<div class="lt-price lt-price--lock">' + I.lock + ' Entre para ver</div>') +
+        '<a class="btn btn--primary btn--lg lt-cta" href="' + href + '#ofertar" data-need="ofertar">Faça sua Oferta</a>' +
+        '<span class="lt-props">' + I.user + '<b>' + String(l.ofertasN).padStart(2, '0') + '</b> propostas recebidas</span>' +
+      '</div></article>';
+  };
+
+  /* ---------- Radar de Oportunidades: anúncios de venda (LT-) e demandas de compra (DC-) ---------- */
+  const RADAR_EXTRA = {
+    'OP-008': { preco: '14,50', obs: 'Vacas paridas com bezerro ao pé' },
+    'OP-006': { preco: '14,20', obs: 'Machos desmamados, prontos para recria' },
+    'OP-118': { preco: '15,20', obs: 'Fêmeas Brangus de cria, boa conformação' },
+    'OP-121': { preco: '16,90', obs: 'Lote padronizado, vacinação em dia' },
+    'OP-115': { preco: '16,10', obs: 'Machos anelorados para recria' },
+    'OP-123': { preco: '15,80', obs: 'Aguardando validação EB Agro' },
+  };
+  window.EBDemandas = [
+    { id: 'DC-000003', title: 'Compra de 300 bezerros', qty: 300, cat: 'Bezerro', pesoMin: 180, pesoMax: 240, regiao: 'Vale do Guaporé / MT', precoMin: '18,00', precoMax: '19,50', publicado: '22/11/2026', obs: 'Bezerros desmamados, preferência Nelore ou anelorados.', status: 'aberta' },
+    { id: 'DC-000005', title: 'Compra de 80 novilhas', qty: 80, cat: 'Novilha', pesoMin: 250, pesoMax: 300, regiao: 'Baixada Cuiabana / MT', precoMin: '15,20', precoMax: '16,00', publicado: '25/11/2026', obs: 'Novilhas para reposição, aptas à reprodução.', status: 'aberta' },
+  ];
+  window.EBAnuncio = function (o) {
+    const x = RADAR_EXTRA[o.id] || { preco: '15,00', obs: '' };
+    const preco = num(x.preco), peso = num(o.peso);
+    return Object.assign({}, o, x, { code: 'LT-' + pad6(o.id), tipo: 'venda', precoN: preco, pesoN: peso, porCabeca: preco * peso });
+  };
+  window.EBAnunciosAbertos = () => window.EBOportunidades.filter(o => o.status === 'ativa').map(window.EBAnuncio);
+  window.EBRadarCount = () => window.EBAnunciosAbertos().length + window.EBDemandas.filter(d => d.status === 'aberta').length;
+  window.EBRadarItem = function (code) {
+    if (/^DC-/.test(code)) { const d = window.EBDemandas.find(x => x.id === code); return d ? Object.assign({ tipo: 'demanda', code: d.id }, d) : null; }
+    const o = window.EBOportunidades.find(x => 'LT-' + pad6(x.id) === code || x.id === code);
+    return o ? window.EBAnuncio(o) : null;
+  };
+  window.EBInteresse = {
+    has: code => store('eb_interesses').indexOf(code) >= 0,
+    toggle: code => { const l = store('eb_interesses'); const i = l.indexOf(code); if (i >= 0) l.splice(i, 1); else l.push(code); save('eb_interesses', l); return i < 0; },
+  };
+  window.EBInterestBtn = function (a, big) {
+    const on = window.EBInteresse.has(a.code);
+    if (a.tipo === 'demanda') return '<button type="button" class="btn rd-btn rd-btn--animais ' + (on ? 'is-on' : '') + '" data-int="' + a.code + '" data-kind="animais">' + (on ? I.check + ' Animais informados' : I.plus + ' Tenho animais') + '</button>';
+    return '<button type="button" class="btn rd-btn ' + (on ? 'is-on' : '') + '" data-int="' + a.code + '" data-kind="venda">' + (on ? I.check + ' Interesse registrado' : I.heart + (big ? ' Tenho interesse neste lote' : ' Tenho interesse')) + '</button>';
+  };
+  /* Clique nos botões de interesse (delegado). Respeita a permissão do Radar. */
+  window.EBBindInterest = function (root) {
+    (root || document).addEventListener('click', function (e) {
+      const b = e.target.closest('[data-int]'); if (!b) return;
+      e.preventDefault();
+      if (!window.EBAllow('radar')) return;
+      const on = window.EBInteresse.toggle(b.dataset.int);
+      b.classList.toggle('is-on', on);
+      b.innerHTML = b.dataset.kind === 'animais'
+        ? (on ? I.check + ' Animais informados' : I.plus + ' Tenho animais')
+        : (on ? I.check + ' Interesse registrado' : I.heart + (b.classList.contains('rd-btn--big') ? ' Tenho interesse neste lote' : ' Tenho interesse'));
+    });
+  };
+  window.EBRadarCard = function (a) {
+    const href = 'anuncio.html?id=' + a.code;
+    const dem = a.tipo === 'demanda';
+    return '<article class="rd-card" data-tipo="' + a.tipo + '">' +
+      '<a class="rd-card__media ' + (dem ? 'rd-pattern-dc' : 'lt-pattern') + '" href="' + href + '" data-need="radar"><span class="rd-code">' + a.code + '</span>' +
+        (dem ? '<span class="rd-dc-ic">' + I.search + '</span><span class="rd-dc-t">Cliente procurando lote</span>' : '') + '</a>' +
+      '<div class="rd-card__body">' +
+        '<div class="rd-kind"><span>' + (dem ? 'Demanda de compra' : 'Oportunidade de venda') + '</span><span class="rd-open">Aberta</span></div>' +
+        '<h3>' + a.title + '</h3>' +
+        '<div class="lt-boxes lt-boxes--sm">' +
+          (dem ? '<div class="lt-box"><span>Peso desejado</span><b>' + a.pesoMin + ' a ' + a.pesoMax + ' kg</b></div><div class="lt-box"><span>Região</span><b>' + a.regiao + '</b></div>'
+               : '<div class="lt-box"><span>Peso estimado</span><b>' + a.peso + ' kg</b></div><div class="lt-box"><span>Localização</span><b>' + a.loc.replace('/', ' / ') + '</b></div>') +
+        '</div>' +
+        '<div class="rd-price"><span class="lt-k">' + (dem ? 'Preço pago' : 'Preço') + '</span>' +
+          (dem ? '<div class="lt-price">R$ ' + a.precoMin + ' a ' + a.precoMax + ' <small>/kg</small></div>'
+               : '<div class="lt-price">R$ ' + a.preco + ' <small>/kg</small></div><div class="lt-cab">R$ ' + brl(a.porCabeca) + '<small>/cabeça</small></div>') +
+        '</div>' +
+        '<div class="rd-foot">' + window.EBInterestBtn(a) + '<a class="rd-go" href="' + href + '" data-need="radar" aria-label="Ver ' + a.code + '">' + I.chev + '</a></div>' +
+      '</div></article>';
+  };
+
+  /* Links que exigem permissão (data-need="acao"): abre o aviso em vez de navegar */
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest('[data-need]'); if (!a) return;
+    if (window.EBCan(a.dataset.need)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    window.EBGate(a.dataset.need, a.getAttribute('href'));
+  }, true);
 
   /* ---------- CRM: clientes ---------- */
   window.EBClientes = [
@@ -252,11 +475,13 @@
       '<a class="logo-chip" href="index.html"><img src="assets/eb-agro-logo.png" alt="EB Agro"></a>' +
       '<div class="env">CRM EB Agro · interno</div>' +
       '<div class="sec">Operação</div>' +
-      items.slice(0, 4).map(it => '<a href="' + it[0] + '" class="' + (active === it[3] ? 'active' : '') + '">' + it[2] + it[1] + '</a>').join('') +
+      items.slice(0, 4).map(it => '<a href="' + it[0] + '" class="crm-item ' + (active === it[3] ? 'active' : '') + '">' + it[2] + it[1] + '</a>').join('') +
       '<div class="sec">Base</div>' +
-      items.slice(4).map(it => '<a href="' + it[0] + '" class="' + (active === it[3] ? 'active' : '') + '">' + it[2] + it[1] + '</a>').join('') +
+      items.slice(4).map(it => '<a href="' + it[0] + '" class="crm-item ' + (active === it[3] ? 'active' : '') + '">' + it[2] + it[1] + '</a>').join('') +
+      '<div class="sec">Site</div>' +
+      '<a href="crm-site.html" class="crm-item ' + (active === 'site' ? 'active' : '') + '">' + I.image + 'Tela de início</a>' +
       '<div class="sec">Integrações</div>' +
-      '<a href="crm-dashboard.html#integracoes">' + I.plug + 'SLI · Acertos EB</a>' +
+      '<a class="crm-item" href="crm-dashboard.html#integracoes">' + I.plug + 'SLI · Acertos EB</a>' +
       '<div class="foot">Piloto MT · Sul, Baixada e Guaporé<br>Fase 3 — Set/2026<br><a href="index.html" style="padding:.5rem 0;font-size:.8rem">' + I.logout + 'Voltar ao site</a></div>' +
       '</aside>';
     const top = '<div class="crm-top"><div class="row"><button class="btn btn--ghost crm-toggle" id="crmToggle" style="padding:.5rem .7rem">' + I.list + '</button><div><h1>' + title + '</h1><div class="sub">' + (sub || '') + '</div></div></div>' +
@@ -270,6 +495,7 @@
     root.insertAdjacentHTML('afterbegin', sh.side);
     const main = root.querySelector('.crm-main');
     main.insertAdjacentHTML('afterbegin', sh.top);
+    if (window.EBNavSlider) window.EBNavSlider(root.querySelector('.crm-side'), 'a.crm-item', 'crm-ind');
     const t = document.getElementById('crmToggle');
     if (t) t.addEventListener('click', () => document.body.classList.toggle('crm-open'));
     document.addEventListener('click', e => { if (document.body.classList.contains('crm-open') && !e.target.closest('.crm-side') && !e.target.closest('#crmToggle')) document.body.classList.remove('crm-open'); });
@@ -292,12 +518,22 @@
   window.EBDemoBar = function () {
     const lv = window.EBSession.level;
     const opts = [['visitante', 'Visitante'], ['inicial', 'Cadastro inicial'], ['pendente', 'Completo · em validação'], ['validado', 'Completo · validado']];
+    const cur = (opts.find(o => o[0] === lv) || opts[0])[1];
     const el = document.createElement('div');
-    el.style.cssText = 'position:fixed;left:1rem;bottom:1rem;z-index:400;background:#002846;color:#fff;border-radius:100px;padding:.45rem .6rem .45rem .9rem;font-size:.78rem;display:flex;align-items:center;gap:.5rem;box-shadow:0 10px 30px -10px rgba(0,40,70,.6)';
-    el.innerHTML = '<span style="opacity:.75">Demonstração · simular como</span><select id="ebDemoLv" style="background:#fff;color:#002846;border:none;border-radius:100px;padding:.3rem .7rem;font-weight:700;font-size:.78rem;font-family:inherit">' +
+    el.className = 'eb-demo';
+    el.style.cssText = 'position:fixed;left:.75rem;bottom:.75rem;z-index:400;background:#002846;color:#fff;border-radius:100px;padding:.3rem;font-size:.74rem;display:flex;align-items:center;gap:.4rem;box-shadow:0 10px 30px -10px rgba(0,40,70,.6);opacity:.88';
+    el.innerHTML = '<button type="button" aria-expanded="false" title="Demonstração: simular nível de cadastro" style="color:#fff;font-weight:700;padding:.25rem .7rem;border-radius:100px;font-size:.74rem">Demo · ' + cur + '</button>' +
+      '<select aria-label="Simular nível de cadastro" style="display:none;background:#fff;color:#002846;border:none;border-radius:100px;padding:.3rem .7rem;font-weight:700;font-size:.76rem;font-family:inherit">' +
       opts.map(o => '<option value="' + o[0] + '" ' + (o[0] === lv ? 'selected' : '') + '>' + o[1] + '</option>').join('') + '</select>';
     document.body.appendChild(el);
-    el.querySelector('select').addEventListener('change', function () { window.EBSession.level = this.value; location.reload(); });
+    const btn = el.querySelector('button'), sel = el.querySelector('select');
+    btn.addEventListener('click', function () {
+      const open = sel.style.display === 'none';
+      sel.style.display = open ? '' : 'none'; el.style.opacity = open ? '1' : '.88';
+      btn.setAttribute('aria-expanded', open);
+      if (open) sel.focus();
+    });
+    sel.addEventListener('change', function () { window.EBSession.level = this.value; location.reload(); });
   };
 
   /* Estado local de "sessão" (mock): nível de cadastro do visitante */

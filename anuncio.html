@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EB Agro — Anúncio do Radar de Oportunidades</title>
+<meta name="description" content="Detalhe do anúncio no Radar de Oportunidades EB Agro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .an { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "media side" "ficha side"; gap: 1.4rem 1.8rem; align-items: start; padding-bottom: 3.5rem; }
+  .an-media { grid-area: media; border-radius: 20px; aspect-ratio: 16 / 9; display: grid; place-items: center; align-content: center; gap: .8rem; border: 1px solid var(--line); }
+  .an-media .rd-dc-ic { width: 88px; height: 88px; }
+  .an-media .rd-dc-ic svg { width: 40px; height: 40px; }
+  .an-side { grid-area: side; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.3rem, 2.6vw, 2.2rem); }
+  .an-side .lt-code { display: block; margin-bottom: .5rem; }
+  .an-side h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+  .an-loc { display: flex; align-items: center; gap: .4rem; color: var(--muted); margin: .6rem 0 1rem; }
+  .an-loc svg { width: 18px; height: 18px; color: var(--green); }
+  .an-price { border-block: 1px solid var(--line); padding: 1.2rem 0; margin: 1.2rem 0; }
+  .an-price .muted { font-size: .92rem; }
+  .an-price .lt-price { font-size: clamp(2rem, 4vw, 2.8rem); margin-top: .3rem; }
+  .an-act { display: flex; flex-direction: column; gap: .7rem; }
+  .an-act .rd-btn { justify-content: center; padding: 1rem 1.2rem; font-size: 1.02rem; box-shadow: var(--shadow-sm); }
+  .an-talk { display: flex; align-items: center; justify-content: center; gap: .55rem; background: var(--navy); color: #fff; border-radius: 100px; padding: .95rem 1.2rem; font-weight: 600; }
+  .an-talk:hover { background: var(--navy-soft); }
+  .an-talk svg { width: 20px; height: 20px; }
+  .an-ficha { grid-area: ficha; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 1.4rem 1.5rem .6rem; }
+  .an-ficha h2 { font-size: 1.7rem; margin-bottom: .6rem; }
+  .an-ficha dl { margin: 0; }
+  .an-ficha dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); }
+  .an-ficha dt { color: var(--muted); }
+  .an-ficha dl div { flex-wrap: wrap; }
+  .an-ficha dt { flex: 0 0 auto; }
+  .an-ficha dd { margin: 0; font-weight: 700; color: var(--navy); text-align: right; flex: 1 1 55%; }
+  @media (max-width: 900px) { .an { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "side" "ficha"; } }
+  @media (max-width: 420px) { .an-ficha dl div { display: grid; gap: .15rem; } .an-ficha dd { text-align: left; } }
+</style>
+</head>
+<body>
+<div data-header></div>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Você está em" id="crumbs"></nav>
+    <div id="root"></div>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/main.js"></script>
+<script src="assets/data.js"></script>
+<script>
+EBReady(function () {
+  var I = window.EBIcons, fmt = EBfmt;
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var a = EBRadarItem(id);
+  var root = document.getElementById('root');
+  document.getElementById('crumbs').innerHTML = '<a href="index.html">Início</a>' + I.chev + '<a href="oportunidades.html">Oportunidades</a>' + I.chev + '<b>' + (a ? a.code : 'Anúncio') + '</b>';
+
+  if (!EBCan('radar')) {
+    var g = EBGateInfo('radar', 'anuncio.html?id=' + id);
+    root.innerHTML = '<div class="lp-lockbox" style="background:var(--paper);margin:1rem 0 3rem;padding:2.4rem 1.2rem;border-radius:20px;text-align:center"><span class="eb-sheet__ic">' + I.lock + '</span><h2 style="font-size:1.6rem;margin-bottom:.4rem">' + g.t + '</h2><p class="muted">' + g.p + '</p><div class="row" style="justify-content:center;margin-top:1.2rem"><a class="btn btn--primary" href="' + g.href + '">' + g.cta + '</a>' + (g.href2 ? '<a class="btn btn--ghost" href="' + g.href2 + '">' + g.cta2 + '</a>' : '') + '</div></div>';
+    EBDemoBar(); return;
+  }
+  if (!a) { root.innerHTML = '<div class="lt-empty" style="margin-bottom:3rem">Anúncio não encontrado. <a class="link-arrow" href="oportunidades.html">Ver o Radar de Oportunidades</a></div>'; return; }
+
+  var dem = a.tipo === 'demanda';
+  document.title = 'EB Agro — ' + a.title + ' · ' + a.code;
+  var wa = 'https://wa.me/5565999968158?text=' + encodeURIComponent('Olá! Quero falar sobre o anúncio ' + a.code + ' (' + a.title + ') do Radar de Oportunidades.');
+  function row(k, v) { return '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
+  var up = function (s) { return String(s).toUpperCase(); };
+  var ficha = dem
+    ? row('Código', a.code) + row('Quantidade', a.qty + ' cab.') + row('Categoria', up(a.cat)) + row('Peso desejado', a.pesoMin + ' a ' + a.pesoMax + ' kg') + row('Região', up(a.regiao)) + row('Preço pago', 'R$ ' + a.precoMin + ' a ' + a.precoMax + '/kg') + row('Publicado em', a.publicado) + row('Observações', a.obs)
+    : row('Código', a.code) + row('Quantidade', a.qty + ' cab.') + row('Raça', up(a.raca)) + row('Categoria', up(a.cat)) + row('Peso médio estimado', a.peso.replace(',00', '') + ' kg') + row('Localização', up(a.loc.replace('/', ' / '))) + row('Publicado em', a.publicado) + row('Observações', a.obs);
+
+  root.innerHTML = '<div class="an">' +
+    '<div class="an-media ' + (dem ? 'rd-pattern-dc' : 'lt-pattern') + '">' + (dem ? '<span class="rd-dc-ic">' + I.search + '</span><span class="rd-dc-t">Cliente procurando lote</span>' : '') + '</div>' +
+    '<section class="an-side">' +
+      '<span class="lt-code">' + a.code + ' · ' + (dem ? 'Demanda de compra' : 'Oportunidade') + '</span>' +
+      '<h1>' + a.title + '</h1>' +
+      '<p class="an-loc">' + I.pin + (dem ? a.regiao : a.loc.replace('/', ' / ')) + '</p>' +
+      '<span class="rd-kind" style="display:inline-flex"><span class="rd-open">Aberta</span></span>' +
+      '<div class="an-price"><span class="muted">' + (dem ? 'Preço pago' : 'Preço de referência') + '</span>' +
+        (dem ? '<div class="lt-price">R$ ' + a.precoMin + ' a ' + a.precoMax + ' <small>/kg</small></div>'
+             : '<div class="lt-price">R$ ' + a.preco + ' <small>/kg</small></div><div class="lt-cab">R$ ' + fmt(a.porCabeca) + '<small>/cabeça</small></div>') +
+      '</div>' +
+      '<div class="an-act">' + EBInterestBtn(a, true).replace('class="btn rd-btn', 'class="btn rd-btn rd-btn--big') +
+        '<a class="an-talk" href="' + wa + '" target="_blank" rel="noopener">' + I.phone + ' Falar com um consultor</a></div>' +
+    '</section>' +
+    '<section class="an-ficha"><h2>Ficha técnica</h2><dl>' + ficha + '</dl></section>' +
+  '</div>';
+
+  EBBindInterest();
+  EBDemoBar();
+});
+</script>
+</body>
+</html>
